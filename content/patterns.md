@@ -56,7 +56,7 @@ Section-level chrome uses `AkSectionHeader`, not a second `.page-label`.
 
 Contract for phone-like PWAs:
 
-1. Root locks to `100dvh` with `overflow: hidden`
+1. Root pins with `position: fixed; inset: 0` and document `overflow: hidden` (mood `app`)
 2. Exactly **one** scroll container (not the window)
 3. Bottom padding ≥ `--nav-height` + `--safe-bottom` (plus FAB offset if needed)
 4. Cap width with `--shell-max` (480px) and center
@@ -175,7 +175,7 @@ Shadows are exceptional:
 ## Checklist for a sibling PWA
 
 1. `data-mood="app"` + explicit `data-accent`
-2. Shell: `100dvh`, one scroll container
+2. Shell: fixed viewport pin, one scroll container
 3. Bottom padding clears tab bar (+ FAB if any)
 4. Page chrome: label → title → meta
 5. Lists over cards for primary surfaces

@@ -15,7 +15,8 @@ html {
 
 html,
 body,
-#app {
+#app,
+#__nuxt {
   transition:
     background-color 280ms var(--ease-smooth),
     color 280ms var(--ease-smooth);
@@ -35,8 +36,24 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-#app {
+#app,
+#__nuxt {
   min-height: 100dvh;
+}
+
+/**
+ * Mood `app`: lock the document so only `.ak-app-scroll` moves.
+ * Prevents the “scroll once under the tab bar, pull again to reveal”
+ * bounce that happens when `100dvh` and the visual viewport disagree.
+ */
+html[data-mood='app'],
+html[data-mood='app'] body,
+html[data-mood='app'] #app,
+html[data-mood='app'] #__nuxt {
+  height: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 h1,
@@ -148,15 +165,21 @@ select:focus-visible {
 
 /**
  * Locked phone shell for mood `app` PWAs:
- * viewport height, single scroll child, centered to `--shell-max`.
+ * pin to the visual viewport (not unstable `100dvh`), single scroll child,
+ * centered to `--shell-max`.
  */
 .ak-app-root {
-  position: relative;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  height: 100dvh;
+  width: 100%;
   max-width: var(--shell-max);
-  margin: 0 auto;
+  margin-inline: auto;
   overflow: hidden;
   background: var(--bg);
 }
@@ -173,11 +196,14 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 0;
 }
 
 .ak-app-scroll {
   overflow-y: auto;
+  overscroll-behavior: contain;
   height: 100%;
+  min-height: 0;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -199,7 +225,8 @@ select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html,
   body,
-  #app {
+  #app,
+  #__nuxt {
     transition: none;
   }
 }

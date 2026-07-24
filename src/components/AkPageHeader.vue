@@ -80,6 +80,7 @@ defineSlots<{
 <style scoped>
 .ak-page-header {
   display: flex;
+  flex-shrink: 0;
   flex-direction: column;
   gap: var(--space-4);
   padding:
