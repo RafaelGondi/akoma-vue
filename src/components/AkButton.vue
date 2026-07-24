@@ -148,11 +148,17 @@ defineSlots<{
 
 .ak-button__icon {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   width: 1.1em;
   height: 1.1em;
+  line-height: 0;
 }
 
-.ak-button__icon :deep(svg) {
+.ak-button__icon :deep(svg),
+.ak-button__icon :deep(.ak-icon) {
+  display: block;
   width: 100%;
   height: 100%;
 }
