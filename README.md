@@ -44,6 +44,21 @@ import '@rafael_dias/akoma/style.css'
 createApp(App).use(Akoma).mount('#app')
 ```
 
+### Fonts
+
+`style.css` does not load DM Sans / Lora — a third-party `@import` inside a
+published package is render-blocking and can't be self-hosted. Pick one:
+
+```ts
+// Opt-in Google Fonts CDN
+import '@rafael_dias/akoma/fonts.css'
+```
+
+```bash
+# Or self-host (recommended for production)
+npm install @fontsource/dm-sans @fontsource/lora
+```
+
 Or import components à la carte:
 
 ```vue

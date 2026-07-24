@@ -81,7 +81,7 @@ function select() {
   background: transparent;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: var(--text-2xs);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: 0.01em;
@@ -101,7 +101,7 @@ function select() {
 }
 
 .ak-tab-bar__item--active {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .ak-tab-bar__item:disabled {

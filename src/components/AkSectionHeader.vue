@@ -33,7 +33,7 @@ defineSlots<{
   margin: 0;
   color: var(--text-tertiary);
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: var(--text-2xs);
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.3;

@@ -52,7 +52,7 @@ withDefaults(
 
 .ak-divider__label {
   padding: 0 var(--space-3);
-  font-size: 11px;
+  font-size: var(--text-2xs);
   font-weight: 650;
   letter-spacing: 0.06em;
   text-transform: uppercase;

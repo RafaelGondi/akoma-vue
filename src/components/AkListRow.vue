@@ -152,7 +152,7 @@ const rowClasses = computed(() => [
 }
 
 .ak-list-row--interactive:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-ink);
   outline-offset: -2px;
 }
 
@@ -177,14 +177,14 @@ const rowClasses = computed(() => [
 }
 
 .ak-list-row__title {
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 650;
   letter-spacing: -0.01em;
   color: var(--text);
 }
 
 .ak-list-row__subtitle {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--text-secondary);
   line-height: 1.45;
 }

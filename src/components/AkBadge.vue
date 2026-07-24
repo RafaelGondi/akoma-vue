@@ -31,7 +31,7 @@ defineSlots<{
   min-height: 24px;
   padding: 3px 9px;
   border-radius: var(--badge-radius);
-  font-size: 11.5px;
+  font-size: var(--text-xs);
   font-weight: 650;
   line-height: 1.3;
   letter-spacing: 0.005em;
@@ -44,7 +44,7 @@ defineSlots<{
 
 .ak-badge--accent {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .ak-badge--success {

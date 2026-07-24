@@ -93,23 +93,23 @@ defineSlots<{
 .ak-button--sm {
   min-height: 34px;
   padding: 0 15px;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .ak-button--md {
   min-height: 42px;
   padding: 0 20px;
-  font-size: 14px;
+  font-size: var(--text-md);
 }
 
 .ak-button--lg {
   min-height: 50px;
   padding: 0 24px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .ak-button--primary {
-  background: var(--accent);
+  background: var(--accent-ink);
   color: var(--accent-contrast);
 }
 
@@ -130,7 +130,7 @@ defineSlots<{
 
 .ak-button--ghost {
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .ak-button--ghost:hover:not(:disabled) {

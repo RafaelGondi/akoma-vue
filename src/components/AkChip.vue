@@ -45,7 +45,7 @@ const emit = defineEmits<{
   padding: 0 15px;
   border-radius: var(--chip-radius);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 650;
   line-height: 1.2;
   color: var(--text-secondary);
@@ -66,7 +66,7 @@ const emit = defineEmits<{
 
 .ak-chip--active {
   background: var(--ak-chip-active-bg, var(--accent-soft));
-  color: var(--accent);
+  color: var(--accent-ink);
   border-color: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 

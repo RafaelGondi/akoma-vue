@@ -67,13 +67,13 @@ const fillStyle = computed(() => ({
 }
 
 .ak-progress__label {
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 650;
   color: var(--text-secondary);
 }
 
 .ak-progress__value {
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 650;
   color: var(--text-tertiary);
 }

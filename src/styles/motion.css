@@ -13,7 +13,9 @@
   border-radius: 50%;
   filter: blur(60px);
   opacity: 0.45;
-  animation: ambient-drift 18s ease-in-out infinite;
+  /* Settles after a few drifts instead of looping forever — an entrance
+   * flourish, not decorative wallpaper (see philosophy.md anti-patterns). */
+  animation: ambient-drift 18s ease-in-out 3;
 }
 
 [data-mood='site'] .ambient__orb {

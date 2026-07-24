@@ -76,14 +76,14 @@ function onChange(event: Event) {
 }
 
 .ak-switch__label {
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 650;
   color: var(--text);
   letter-spacing: -0.01em;
 }
 
 .ak-switch__description {
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--text-secondary);
   line-height: 1.45;
 }

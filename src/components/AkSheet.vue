@@ -3,6 +3,7 @@
  * Mobile bottom sheet — rare elevation on `--bg-elevated`.
  * Prefer over centered modals in mood `app` PWAs.
  */
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import AkIconButton from './AkIconButton.vue'
 
 const props = withDefaults(
@@ -38,6 +39,61 @@ function onBackdropClick() {
   if (props.dismissible) close()
 }
 
+const sheetRef = ref<HTMLDivElement | null>(null)
+let previouslyFocused: HTMLElement | null = null
+let previousBodyOverflow = ''
+
+function focusableElements() {
+  const nodes = sheetRef.value?.querySelectorAll<HTMLElement>(
+    'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+  )
+  return nodes ? Array.from(nodes) : []
+}
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    if (props.dismissible) close()
+    return
+  }
+  if (e.key !== 'Tab') return
+  const list = focusableElements()
+  if (list.length === 0) return
+  const first = list[0]
+  const last = list[list.length - 1]
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault()
+    last.focus()
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault()
+    first.focus()
+  }
+}
+
+watch(
+  () => props.open,
+  async (isOpen) => {
+    if (isOpen) {
+      previouslyFocused = document.activeElement as HTMLElement | null
+      previousBodyOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      document.addEventListener('keydown', onKeydown)
+      await nextTick()
+      const first = focusableElements()[0]
+      ;(first ?? sheetRef.value)?.focus()
+    } else {
+      document.body.style.overflow = previousBodyOverflow
+      document.removeEventListener('keydown', onKeydown)
+      previouslyFocused?.focus()
+      previouslyFocused = null
+    }
+  },
+)
+
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKeydown)
+  if (props.open) document.body.style.overflow = previousBodyOverflow
+})
+
 let startY = 0
 let isDragging = false
 
@@ -70,9 +126,11 @@ function onHandleTouchEnd(e: TouchEvent) {
     <Transition name="ak-sheet-slide">
       <div
         v-if="open"
+        ref="sheetRef"
         class="ak-sheet"
         role="dialog"
         aria-modal="true"
+        tabindex="-1"
         :aria-label="title || undefined"
       >
         <div
@@ -138,6 +196,10 @@ function onHandleTouchEnd(e: TouchEvent) {
   box-shadow: var(--shadow-md);
 }
 
+.ak-sheet:focus {
+  outline: none;
+}
+
 .ak-sheet__handle-wrap {
   display: flex;
   flex-shrink: 0;
@@ -166,7 +228,7 @@ function onHandleTouchEnd(e: TouchEvent) {
 .ak-sheet__title {
   flex: 1;
   overflow: hidden;
-  font-size: 1.125rem;
+  font-size: var(--text-xl);
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;

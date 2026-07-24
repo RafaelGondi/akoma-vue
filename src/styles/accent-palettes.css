@@ -6,9 +6,17 @@
  * Each palette exposes five chromatic shades:
  *   --accent-lighter · lightest step
  *   --accent-light   · lighter step
- *   --accent         · base brand color
+ *   --accent         · base brand color (fills, borders, non-text UI — 3:1)
  *   --accent-dark    · darker step
  *   --accent-darker  · darkest step
+ *
+ * --accent-ink is a separate, darker read of the same hue reserved for
+ * TEXT and button labels (page-label, ghost buttons, active tab labels,
+ * primary button background under white text) — it exists so those
+ * contexts clear WCAG 4.5:1 without darkening --accent itself, which
+ * would collapse the five-step completion scale (see patterns.md).
+ * In dark mode --accent already clears 4.5:1 on its own, so --accent-ink
+ * simply aliases it.
  *
  *   <html data-mood="app" data-accent="teal">
  *
@@ -24,6 +32,7 @@
   --accent: #8375cc;
   --accent-dark: #6354bc;
   --accent-darker: #4d3f9c;
+  --accent-ink: #6f5fc4;
   --accent-hover: var(--accent-dark);
   --accent-soft: #ece9f8;
   --accent-contrast: #ffffff;
@@ -37,6 +46,7 @@
   --accent: #3c8866;
   --accent-dark: #2c6a4f;
   --accent-darker: #1d4c37;
+  --accent-ink: #367a5b;
   --accent-hover: var(--accent-dark);
   --accent-soft: #e2eee7;
   --accent-contrast: #ffffff;
@@ -50,6 +60,7 @@
   --accent: #8375cc;
   --accent-dark: #6354bc;
   --accent-darker: #4d3f9c;
+  --accent-ink: #6f5fc4;
   --accent-hover: var(--accent-dark);
   --accent-soft: #ece9f8;
   --accent-contrast: #ffffff;
@@ -63,6 +74,7 @@
   --accent: #3c8866;
   --accent-dark: #2c6a4f;
   --accent-darker: #1d4c37;
+  --accent-ink: #367a5b;
   --accent-hover: var(--accent-dark);
   --accent-soft: #e2eee7;
   --accent-contrast: #ffffff;
@@ -76,6 +88,7 @@
   --accent: #4b99a4;
   --accent-dark: #377f88;
   --accent-darker: #286168;
+  --accent-ink: #3b7881;
   --accent-hover: var(--accent-dark);
   --accent-soft: #e3eff0;
   --accent-contrast: #ffffff;
@@ -89,6 +102,7 @@
   --accent: #5184b1;
   --accent-dark: #3a6a97;
   --accent-darker: #2b5176;
+  --accent-ink: #46749d;
   --accent-hover: var(--accent-dark);
   --accent-soft: #e5eef5;
   --accent-contrast: #ffffff;
@@ -99,9 +113,10 @@
 [data-accent='amber'] {
   --accent-lighter: #d4b583;
   --accent-light: #c9a05e;
-  --accent: #bc8a3b;
+  --accent: #b68639;
   --accent-dark: #9d712a;
   --accent-darker: #7c581e;
+  --accent-ink: #8d682c;
   --accent-hover: var(--accent-dark);
   --accent-soft: #f5ecd4;
   --accent-contrast: #ffffff;
@@ -115,6 +130,7 @@
   --accent: #c36d80;
   --accent-dark: #ac5468;
   --accent-darker: #8d4254;
+  --accent-ink: #b34a61;
   --accent-hover: var(--accent-dark);
   --accent-soft: #fae9ed;
   --accent-contrast: #ffffff;
@@ -125,9 +141,10 @@
 [data-accent='coral'] {
   --accent-lighter: #e4b9ab;
   --accent-light: #d99b86;
-  --accent: #d07b5f;
+  --accent: #ce7659;
   --accent-dark: #b96246;
   --accent-darker: #974d36;
+  --accent-ink: #b35435;
   --accent-hover: var(--accent-dark);
   --accent-soft: #faece8;
   --accent-contrast: #ffffff;
@@ -141,6 +158,7 @@
   --accent: #5e7894;
   --accent-dark: #475d76;
   --accent-darker: #36485a;
+  --accent-ink: #5a738e;
   --accent-hover: var(--accent-dark);
   --accent-soft: #e8ecf1;
   --accent-contrast: #ffffff;
@@ -156,6 +174,7 @@
   --accent: #bab1f1;
   --accent-dark: #a89cea;
   --accent-darker: #887ad7;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #39354f;
   --accent-contrast: #211d38;
@@ -169,6 +188,7 @@
   --accent: #94c8ae;
   --accent-dark: #7fbc9d;
   --accent-darker: #64a484;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #294438;
   --accent-contrast: #13241c;
@@ -182,6 +202,7 @@
   --accent: #bab1f1;
   --accent-dark: #a89cea;
   --accent-darker: #887ad7;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #39354f;
   --accent-contrast: #211d38;
@@ -195,6 +216,7 @@
   --accent: #94c8ae;
   --accent-dark: #7fbc9d;
   --accent-darker: #64a484;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #294438;
   --accent-contrast: #13241c;
@@ -208,6 +230,7 @@
   --accent: #93c9cf;
   --accent-dark: #7bbac2;
   --accent-darker: #5e9fa7;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #294548;
   --accent-contrast: #142528;
@@ -221,6 +244,7 @@
   --accent: #9dc3e4;
   --accent-dark: #88b4db;
   --accent-darker: #6b9bc5;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #2a3a4a;
   --accent-contrast: #152130;
@@ -234,6 +258,7 @@
   --accent: #e1bc75;
   --accent-dark: #d7ae5e;
   --accent-darker: #bc9544;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #413823;
   --accent-contrast: #2a2212;
@@ -247,6 +272,7 @@
   --accent: #e99dac;
   --accent-dark: #e18899;
   --accent-darker: #cc6c7f;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #472f35;
   --accent-contrast: #2a171c;
@@ -260,6 +286,7 @@
   --accent: #eaac97;
   --accent-dark: #e29980;
   --accent-darker: #cc7d63;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #4a322c;
   --accent-contrast: #2a1a15;
@@ -273,6 +300,7 @@
   --accent: #acbed3;
   --accent-dark: #98adc6;
   --accent-darker: #7c93b0;
+  --accent-ink: var(--accent);
   --accent-hover: var(--accent-light);
   --accent-soft: #2f3844;
   --accent-contrast: #171e28;

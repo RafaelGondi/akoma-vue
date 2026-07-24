@@ -70,7 +70,7 @@ function onInput(event: Event) {
 
 .ak-field__label {
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 650;
   letter-spacing: -0.005em;
 }
@@ -84,7 +84,7 @@ function onInput(event: Event) {
   width: 100%;
   min-height: 100px;
   padding: 12px 15px;
-  font-size: 15px;
+  font-size: var(--text-base);
   line-height: 1.6;
   border-radius: var(--field-radius);
   background: var(--field-bg);
@@ -128,11 +128,18 @@ function onInput(event: Event) {
 
 .ak-field__hint {
   padding-left: 1px;
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--text-tertiary);
 }
 
 .ak-field--error .ak-field__hint {
   color: var(--danger);
+}
+
+/* iOS Safari zooms the viewport on focus of any field under 16px */
+@media (max-width: 640px) {
+  .ak-field__control {
+    font-size: 16px;
+  }
 }
 </style>

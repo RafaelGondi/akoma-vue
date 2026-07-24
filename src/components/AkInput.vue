@@ -76,7 +76,7 @@ function onInput(event: Event) {
 
 .ak-field__label {
   color: var(--text);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 650;
   letter-spacing: -0.005em;
 }
@@ -106,19 +106,19 @@ function onInput(event: Event) {
 .ak-field__control--sm {
   min-height: 38px;
   padding: 8px 13px;
-  font-size: 14px;
+  font-size: var(--text-md);
 }
 
 .ak-field__control--md {
   min-height: 44px;
   padding: 11px 15px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .ak-field__control--lg {
   min-height: 50px;
   padding: 13px 17px;
-  font-size: 16px;
+  font-size: var(--text-lg);
 }
 
 .ak-field__control:hover:not(:disabled):not(:focus) {
@@ -147,11 +147,18 @@ function onInput(event: Event) {
 
 .ak-field__hint {
   padding-left: 1px;
-  font-size: 12px;
+  font-size: var(--text-xs);
   color: var(--text-tertiary);
 }
 
 .ak-field--error .ak-field__hint {
   color: var(--danger);
+}
+
+/* iOS Safari zooms the viewport on focus of any field under 16px */
+@media (max-width: 640px) {
+  .ak-field__control {
+    font-size: 16px;
+  }
 }
 </style>

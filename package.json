@@ -26,6 +26,7 @@
       "require": "./dist/akoma.cjs"
     },
     "./style.css": "./dist/akoma.css",
+    "./fonts.css": "./src/styles/fonts.css",
     "./tokens.css": "./src/styles/tokens.css",
     "./base.css": "./src/styles/base.css",
     "./motion.css": "./src/styles/motion.css",

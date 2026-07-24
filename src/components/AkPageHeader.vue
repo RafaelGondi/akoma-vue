@@ -115,12 +115,12 @@ defineSlots<{
 }
 
 .ak-page-header--md .ak-page-header__heading :deep(.page-title) {
-  font-size: clamp(32px, 8vw, 40px);
+  font-size: var(--text-display-md);
 }
 
 .ak-page-header__meta {
   margin: var(--space-1) 0 0;
-  font-size: 14px;
+  font-size: var(--text-md);
   line-height: 1.4;
   color: var(--text-secondary);
 }

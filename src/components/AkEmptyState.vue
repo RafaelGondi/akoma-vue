@@ -72,7 +72,7 @@ defineSlots<{
 .ak-empty__glyph {
   position: relative;
   z-index: 1;
-  color: var(--accent);
+  color: var(--accent-ink);
   display: inline-flex;
   width: 21px;
   height: 21px;
@@ -85,7 +85,7 @@ defineSlots<{
 
 .ak-empty__title {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: var(--text-2xl);
   font-weight: 650;
   letter-spacing: -0.025em;
   color: var(--text);
@@ -93,7 +93,7 @@ defineSlots<{
 }
 
 .ak-empty__description {
-  font-size: 14px;
+  font-size: var(--text-md);
   color: var(--text-secondary);
   max-width: 280px;
   line-height: 1.55;
