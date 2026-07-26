@@ -20,7 +20,7 @@ const studyData = computed<Map<string, number>>(() => {
     const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i)
     const key = toDateStr(d)
     const rand = Math.random()
-    if (rand > 0.3) m.set(key, Math.floor(rand * 14400)) // 0–4h in seconds
+    if (rand > 0.3) m.set(key, Math.floor(rand * 18000)) // 0–5h in seconds
   }
   return m
 })
@@ -30,6 +30,27 @@ function shortTime(s: number): string {
   const m = Math.floor((s % 3600) / 60)
   if (h > 0) return `${h}:${String(m).padStart(2, '0')}`
   return `${m}m`
+}
+
+const monthTotalB = computed(() => {
+  let total = 0
+  for (const [date, secs] of studyData.value) {
+    const d = new Date(date + 'T12:00:00')
+    if (d.getFullYear() === yearB.value && d.getMonth() === monthB.value) total += secs
+  }
+  return total
+})
+
+const monthLabelB = computed(() => {
+  const d = new Date(yearB.value, monthB.value, 1)
+  return d.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')
+})
+
+function formatShortTotal(seconds: number): string {
+  const h = Math.floor(seconds / 3600)
+  const m = Math.floor((seconds % 3600) / 60)
+  if (h > 0) return `${h}H ${String(m).padStart(2, '0')}M`
+  return `${m}M`
 }
 
 // ── Demo C: Habitify pattern (no cell-sub, binary) ──────────
@@ -101,7 +122,7 @@ function toDateStr(d: Date): string {
           :month="monthB"
           :selected-date="selectedB"
           :daily-values="studyData"
-          :max-value="14400"
+          :max-value="18000"
           @select="selectedB = $event"
           @update:month="(y, m) => { yearB = y; monthB = m }"
         >
@@ -116,9 +137,9 @@ function toDateStr(d: Date): string {
                 <div class="demo-swatch ak-completion-shade--light" />
                 <div class="demo-swatch ak-completion-shade--base" />
                 <div class="demo-swatch ak-completion-shade--dark" />
-                <div class="demo-swatch ak-completion-shade--darker" />
-                <span class="demo-legend__label">0+ → 4h+</span>
+                <span class="demo-legend__label">0+ → 5h+</span>
               </div>
+              <span class="demo-legend__total">{{ monthLabelB }}: {{ formatShortTotal(monthTotalB) }}</span>
             </div>
           </template>
         </AkCalendar>
@@ -126,7 +147,7 @@ function toDateStr(d: Date): string {
     </div>
     <pre class="docs-code">&lt;AkCalendar
   :daily-values="studyMap"
-  :max-value="14400"
+  :max-value="18000"
   ...
 &gt;
   &lt;template #cell-sub="{ value }"&gt;
@@ -238,5 +259,12 @@ function toDateStr(d: Date): string {
   font-size: 11px;
   color: var(--text-tertiary);
   margin-left: var(--space-1);
+}
+
+.demo-legend__total {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
 }
 </style>
