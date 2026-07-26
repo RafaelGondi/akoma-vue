@@ -195,6 +195,7 @@ function toDateStr(d: Date): string {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  width: 100%;
 }
 
 .ak-calendar__nav {
