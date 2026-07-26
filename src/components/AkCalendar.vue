@@ -194,7 +194,7 @@ function toDateStr(d: Date): string {
 .ak-calendar {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-2);
   width: 100%;
 }
 
@@ -202,12 +202,13 @@ function toDateStr(d: Date): string {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: var(--space-1) 0 var(--space-2);
 }
 
 .ak-calendar__month-label {
-  font-size: var(--text-sm);
+  font-size: var(--text-md);
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text);
   text-transform: capitalize;
 }
 
@@ -237,7 +238,6 @@ function toDateStr(d: Date): string {
   border: none;
   cursor: pointer;
   transition: box-shadow var(--transition);
-  gap: 2px;
 }
 
 .ak-calendar__cell--empty {
@@ -281,6 +281,7 @@ function toDateStr(d: Date): string {
 .ak-calendar__cell-sub {
   font-size: 8px;
   line-height: 1;
+  margin-top: 2px;
   font-variant-numeric: tabular-nums;
 }
 

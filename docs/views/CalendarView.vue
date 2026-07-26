@@ -11,7 +11,7 @@ const selectedA = ref('')
 // ── Demo B: heat-map with cell-sub slot (StudyFlow pattern) ──
 const yearB = ref(now.getFullYear())
 const monthB = ref(now.getMonth())
-const selectedB = ref('')
+const selectedB = ref(toDateStr(now))
 
 const studyData = computed<Map<string, number>>(() => {
   const m = new Map<string, number>()
@@ -123,6 +123,7 @@ function toDateStr(d: Date): string {
           :selected-date="selectedB"
           :daily-values="studyData"
           :max-value="18000"
+          :future-dates-disabled="false"
           @select="selectedB = $event"
           @update:month="(y, m) => { yearB = y; monthB = m }"
         >
@@ -145,7 +146,7 @@ function toDateStr(d: Date): string {
         </AkCalendar>
       </div>
     </div>
-    <pre class="docs-code">&lt;AkCalendar
+    <pre v-pre class="docs-code">&lt;AkCalendar
   :daily-values="studyMap"
   :max-value="18000"
   ...
