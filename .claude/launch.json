@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "studyflow",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/rgda_/OneDrive/Documentos/Dev/studyflow-pwa",
+        "run",
+        "dev"
+      ],
+      "port": 5175
+    },
+    {
+      "name": "akoma-docs",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5173
+    }
+  ]
+}
