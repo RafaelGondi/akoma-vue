@@ -170,7 +170,7 @@ function toDateStr(d: Date): string {
           @click="emit('select', cell.date)"
         >
           <span class="ak-calendar__day-num">{{ cell.day }}</span>
-          <span v-if="$slots['cell-sub'] && !isFuture(cell.date)" class="ak-calendar__cell-sub">
+          <span v-if="$slots['cell-sub'] && cell.value > 0 && !isFuture(cell.date)" class="ak-calendar__cell-sub">
             <slot
               name="cell-sub"
               :date="cell.date"
@@ -221,8 +221,8 @@ function toDateStr(d: Date): string {
 .ak-calendar__weekday {
   padding: var(--space-1) 0;
   font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 650;
+  letter-spacing: 0.06em;
   color: var(--text-tertiary);
   text-transform: uppercase;
 }
@@ -264,7 +264,7 @@ function toDateStr(d: Date): string {
 }
 
 .ak-calendar__cell:not(:disabled):hover:not(.ak-cal-cell--selected) {
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
 }
 
 .ak-calendar__cell:focus-visible {
