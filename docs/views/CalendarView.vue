@@ -255,8 +255,18 @@ function toDateStr(d: Date): string {
   border-radius: 2px;
 }
 
+.demo-swatch:first-child {
+  border-top-left-radius: var(--radius-sm);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.demo-swatch:last-of-type {
+  border-top-right-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
 .demo-legend__label {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-tertiary);
   margin-left: var(--space-1);
 }
