@@ -64,10 +64,26 @@ Classes: `.ak-completion-shade--none` … `--darker`.
 | `ocean` | Trustworthy blue | Data, analytics, institutional |
 | `amber` | Warm gold | Optimistic consumer products |
 | `rose` | Dusty rose | Lifestyle, journaling |
+| `clay` | Grounded red | Warmth that has to read as red, not rust |
 | `coral` | Terracotta | Human, warm interfaces |
+| `plum` | Muted mulberry | Expressive, editorial surfaces |
 | `slate` | Blue-gray | Neutral enterprise UI |
 
 All palettes include light and dark theme variants for the shade tokens, plus `--accent-soft`, `--accent-contrast`, `--bg-tinted`, and ambient orbs.
+
+### Choosing between clay and coral
+
+They sit 22° apart in hue — the closest pair in the system. Pick by what the color has to say: `clay` reads as red, `coral` reads as terracotta. If a product needs both, keep them in different roles; the same list should not use them as sibling category colors.
+
+`clay-dark` lands within ΔE 4 of `--danger`. That is close enough to be mistaken for an error state, so leave it out of any palette users pick entity colors from — the same reservation the active accent's base tone gets for system chrome.
+
+### Where the palette stops
+
+Two hue regions are deliberately empty, and both resist filling.
+
+**Yellow-green** (amber → evergreen, 83°) is the widest gap in the wheel. Yellow-green needs L≥66 to read as lime, but above L≈62 it stops carrying white foreground at 3:1, and below L≈58 it turns olive. The usable band is about five points of lightness, against the 35–46 every other family spans — not enough for five distinguishable shades.
+
+**Cyan-green** (evergreen → teal, 51°) was swept across h 168–205 at 0.8–1.5× the standard chroma. The best available position still lands at ΔE 7.7 from one neighbor, below the 9–16 that every existing adjacent pair keeps. sRGB compresses chroma too hard here for a third family to separate.
 
 ## Custom accent
 
