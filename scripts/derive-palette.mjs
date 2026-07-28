@@ -160,12 +160,19 @@ const NEW = {
   clay: { hue: 28, L: [72, 62, 52, 43, 34], C: [28, 40, 48, 47, 40], label: 'Clay', desc: 'Grounded red — warm without turning to alarm.' },
   coral: { hue: 50, L: [79, 69, 59, 51, 41], C: [19, 29, 44, 45, 40], label: 'Coral', desc: 'Terracotta warmth for human, tactile interfaces.' },
   /**
-   * `sea` foi descartada. Varremos h 168-205 com croma de 0.8x a 1.5x e a
-   * melhor posição possível dá pior-caso ΔE 7.7 contra evergreen ou teal —
-   * abaixo da faixa 9-16 em que todos os pares vizinhos do sistema vivem.
-   * A janela de 51° é estreita demais dado o quanto o sRGB comprime o
-   * ciano-esverdeado: não há onde pôr uma terceira família ali.
+   * `sea` é a única família que não cabe na rampa padrão.
+   *
+   * Entre evergreen (161°) e teal (212°) sobram 51°, e o sRGB comprime tanto
+   * o croma no ciano-esverdeado que separar por matiz sozinho não passa de
+   * ΔE 8. A saída é separar também por luminosidade: com a rampa 4 pontos
+   * mais clara e croma a 0.85x, h=175 chega a ΔE 9.8 das duas vizinhas e
+   * ainda segura primeiro plano branco a 3.16:1.
+   *
+   * A janela é estreita — deslocar mais L melhora a separação mas derruba o
+   * contraste, e menos aproxima demais das vizinhas. Se algum dia o croma de
+   * teal subir, esta família precisa ser recalculada.
    */
+  sea: { hue: 175, L: [79, 70, 60, 50, 40], C: [19, 26, 32, 33, 29], label: 'Sea', desc: 'Mineral emerald between forest and open water.' },
   plum: { hue: 324, L: [75, 66, 56, 46, 36], C: [22, 32, 40, 41, 36], label: 'Plum', desc: 'Muted mulberry for expressive, editorial surfaces.' },
 }
 

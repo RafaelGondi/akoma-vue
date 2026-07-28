@@ -82,6 +82,25 @@
   --orb-1: rgba(46, 104, 79, 0.07);
 }
 
+/**
+ * Sea runs four points lighter than the other families on purpose — see the
+ * note in accent-palettes.ts. Do not "normalise" this ramp to match the
+ * others: it collapses the separation from evergreen and teal.
+ */
+[data-accent='sea'] {
+  --accent-lighter: #9ccec0;
+  --accent-light: #73b8a6;
+  --accent: #469f8b;
+  --accent-dark: #238571;
+  --accent-darker: #146a59;
+  --accent-ink: #2b8e79;
+  --accent-hover: var(--accent-dark);
+  --accent-soft: #def2ec;
+  --accent-contrast: #ffffff;
+  --bg-tinted: #e9f6f2;
+  --orb-1: rgba(35, 133, 113, 0.11);
+}
+
 [data-accent='teal'] {
   --accent-lighter: #8abdc5;
   --accent-light: #69acb6;
@@ -250,6 +269,20 @@
   --accent-contrast: #13241c;
   --bg-tinted: #27312c;
   --orb-1: rgba(130, 185, 157, 0.07);
+}
+
+[data-theme='dark'][data-accent='sea'] {
+  --accent-lighter: #d1efe6;
+  --accent-light: #b4e0d3;
+  --accent: #96d1c1;
+  --accent-dark: #73c2ad;
+  --accent-darker: #4fa994;
+  --accent-ink: var(--accent);
+  --accent-hover: var(--accent-light);
+  --accent-soft: #243e37;
+  --accent-contrast: #132722;
+  --bg-tinted: #21342f;
+  --orb-1: rgba(115, 194, 173, 0.1);
 }
 
 [data-theme='dark'][data-accent='teal'] {

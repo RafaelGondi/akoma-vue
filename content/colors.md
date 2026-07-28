@@ -66,6 +66,7 @@ Classes: `.ak-completion-shade--none` … `--darker`.
 | `rose` | Dusty rose | Lifestyle, journaling |
 | `clay` | Grounded red | Warmth that has to read as red, not rust |
 | `coral` | Terracotta | Human, warm interfaces |
+| `sea` | Mineral emerald | Calm surfaces that should not read as forest |
 | `plum` | Muted mulberry | Expressive, editorial surfaces |
 | `slate` | Blue-gray | Neutral enterprise UI |
 
@@ -77,13 +78,17 @@ They sit 22° apart in hue — the closest pair in the system. Pick by what the 
 
 `clay-dark` lands within ΔE 4 of `--danger`. That is close enough to be mistaken for an error state, so leave it out of any palette users pick entity colors from — the same reservation the active accent's base tone gets for system chrome.
 
+### Why sea runs lighter
+
+`sea` is the one family that does not sit on the standard lightness ramp — it runs four points lighter across all five shades.
+
+Between evergreen (161°) and teal (212°) there are only 51°, and sRGB compresses chroma hard in cyan-green. Separating by hue alone tops out around ΔE 8, under the 9–16 every other adjacent pair keeps. Lightness is what carries it: shifted up four points at h175 and 0.85× chroma, sea clears ΔE 9.7 from both neighbours and still holds white foreground at 3.19:1.
+
+The window is narrow in both directions. Shifting lighter improves separation but drops white contrast below 3:1; shifting darker crowds the neighbours. If teal's chroma ever rises, sea has to be recalculated.
+
 ### Where the palette stops
 
-Two hue regions are deliberately empty, and both resist filling.
-
-**Yellow-green** (amber → evergreen, 83°) is the widest gap in the wheel. Yellow-green needs L≥66 to read as lime, but above L≈62 it stops carrying white foreground at 3:1, and below L≈58 it turns olive. The usable band is about five points of lightness, against the 35–46 every other family spans — not enough for five distinguishable shades.
-
-**Cyan-green** (evergreen → teal, 51°) was swept across h 168–205 at 0.8–1.5× the standard chroma. The best available position still lands at ΔE 7.7 from one neighbor, below the 9–16 that every existing adjacent pair keeps. sRGB compresses chroma too hard here for a third family to separate.
+**Yellow-green** (amber → evergreen, 83°) is the widest gap in the wheel and stays open on purpose. Yellow-green needs L≥66 to read as lime, but above L≈62 it stops carrying white foreground at 3:1, and below L≈58 it turns olive. The usable band is about five points of lightness, against the 35–46 every other family spans — not enough for five distinguishable shades. Olive fills the space technically and reads as dirt, which is not a trade worth making.
 
 ## Custom accent
 

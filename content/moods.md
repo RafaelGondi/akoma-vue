@@ -38,6 +38,6 @@ Brand color is independent from mood. Without `data-accent`, App defaults to **v
 <html data-mood="app" data-accent="teal">
 ```
 
-Available: `violet`, `evergreen`, `teal`, `ocean`, `amber`, `rose`, `clay`, `coral`, `plum`, `slate`.
+Available: `violet`, `evergreen`, `sea`, `teal`, `ocean`, `amber`, `rose`, `clay`, `coral`, `plum`, `slate`.
 
 See [colors.md](./colors.md) for the full guide.

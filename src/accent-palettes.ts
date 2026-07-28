@@ -24,6 +24,22 @@ export const accentPalettes = {
     dark: '#2c6a4f',
     darker: '#1d4c37',
   },
+  /**
+   * Sea sits four points lighter than the other families on purpose. Between
+   * evergreen and teal there are only 51°, and sRGB compresses chroma hard in
+   * cyan-green — separating by hue alone tops out around ΔE 8. The lighter
+   * ramp is what carries it to 9.7 from both neighbours while still holding
+   * white foreground at 3.19:1.
+   */
+  sea: {
+    label: 'Sea',
+    description: 'Mineral emerald between forest and open water.',
+    sample: '#469f8b',
+    lighter: '#9ccec0',
+    light: '#73b8a6',
+    dark: '#238571',
+    darker: '#146a59',
+  },
   teal: {
     label: 'Teal',
     description: 'Calm mineral teal for productivity and wellness apps.',
