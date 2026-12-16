@@ -13,6 +13,11 @@ export type AkomaLabels = {
   undo: string
   /** Clear button in AkSearchField */
   clearSearch: string
+  /** Arrows of AkCalendar */
+  previousMonth: string
+  nextMonth: string
+  /** Language of month and weekday names: `pt-BR` */
+  locale: string
 }
 
 export const akomaLabels = reactive<AkomaLabels>({
@@ -22,6 +27,9 @@ export const akomaLabels = reactive<AkomaLabels>({
   cancel: 'Cancel',
   undo: 'Undo',
   clearSearch: 'Clear search',
+  previousMonth: 'Previous month',
+  nextMonth: 'Next month',
+  locale: 'en',
 })
 
 export function setAkomaLabels(labels: Partial<AkomaLabels>) {

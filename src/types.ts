@@ -14,6 +14,26 @@ export type AppNavItem = {
   /** Shows a dot and describes it to screen readers: “Update available” */
   notice?: string
 }
+export type CalendarDay = {
+  /** Intensity from 0 to 1 */
+  level?: number
+  /** Short text under the number: “67%”, “1:20” */
+  text?: string
+  /** Read instead of `text` by screen readers */
+  label?: string
+  /** Highlighted with a dot, for scheduled days */
+  marked?: boolean
+}
+export type WeekStripDay = {
+  /** `YYYY-MM-DD` */
+  date: string
+  /** Replaces the weekday: “Today” */
+  name?: string
+  /** Short text under the number */
+  text?: string
+  /** Read instead of `text` by screen readers */
+  label?: string
+}
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 export type BadgeVariant = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info'

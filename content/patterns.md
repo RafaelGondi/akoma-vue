@@ -175,6 +175,8 @@ Confirm irreversible actions with `useConfirm`, never `window.confirm`.
 | Pick among many options | `AkSelect` |
 | Turn on or off | `AkSwitch` |
 | Find by text | `AkSearchField` |
+| Change day or month | `AkDateNav`; `AkWeekStrip` for the days of a week |
+| Pick a day in a month | `AkCalendar` |
 
 ## Theme (`useAkomaTheme`)
 

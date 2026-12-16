@@ -47,6 +47,12 @@ When in doubt, follow these choices instead of improvising.
 - **Choice:** Stacked sheets cover each other; only the top one answers Esc and Tab
 - **Why:** A confirmation often opens from an edit sheet
 
+## What belongs in Akoma
+
+- **Choice:** A piece belongs here when two apps need it, or one app needs it twice, even if each built its own
+- **Why:** Counting imports hides the need: every app had its own calendar and progress bar, so nobody imported ours
+- **Rejected:** Removing a component because no app imports it; adding one that no app needs yet (`AkFab`)
+
 ## Navigation
 
 - **Choice:** `AkAppNav`: bottom bar on phones and tablets, side rail from 900px with a mouse or trackpad, exposed as navigation (`aria-current`)

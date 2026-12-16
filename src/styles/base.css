@@ -216,6 +216,15 @@ select:focus-visible {
   --content-max: 1120px;
 }
 
+/* Lines between the items of one block. */
+.ak-divided > * + * {
+  border-top: 1px solid var(--border);
+}
+
+.ak-divided--on-brand > * + * {
+  border-top-color: color-mix(in srgb, var(--on-brand) 20%, transparent);
+}
+
 /* Narrower than the page: its own background would show as a box. */
 .ak-page-header.ak-page-header.ak-content {
   background: none;

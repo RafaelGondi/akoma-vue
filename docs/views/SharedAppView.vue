@@ -5,11 +5,16 @@ import { useRoute } from 'vue-router'
 import {
   AkAccountCard,
   AkButton,
+  AkCalendar,
   AkConfirmHost,
+  AkDateNav,
+  AkDivider,
+  AkProgress,
   AkSearchField,
   AkSegmented,
   AkSelect,
   AkToastHost,
+  AkWeekStrip,
   useConfirm,
   useToast,
 } from '@akoma'
@@ -24,6 +29,24 @@ const size = ref<number | null>(null)
 const query = ref('walk')
 const signedIn = ref(true)
 const answer = ref('')
+
+const isoDay = (offset: number) => {
+  const date = new Date()
+  date.setDate(date.getDate() + offset)
+  return [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-')
+}
+const today = isoDay(0)
+const day = ref(today)
+const step = ref(0)
+const rates = [1, 0.67, 0.2, 0.83, 0, 0.45, 1, 0.5]
+const history = Object.fromEntries(
+  Array.from({ length: 70 }, (_, i) => {
+    const level = rates[i % rates.length]!
+    return [isoDay(-i), { level, text: `${Math.round(level * 100)}%` }]
+  }),
+)
+const schedule = Object.fromEntries([0, 2, 4, 7, 9, 11, 14].map((i) => [isoDay(i), { marked: true, label: 'scheduled' }]))
+const week = Array.from({ length: 7 }, (_, i) => ({ date: isoDay(i - 6) }))
 
 const pages: Record<string, { title: string; lead: string; code: string }> = {
   'toast': {
@@ -90,6 +113,59 @@ if (await confirm({
     { value: '/settings', label: 'Settings', icon: 'settings-outline',
       notice: updateReady ? 'Update available' : undefined },
   ]" />
+</div>`,
+  },
+  'calendar': {
+    title: 'Calendar',
+    lead: 'One month of history or schedule. Swipe or use the arrows to change month; arrow keys move between days.',
+    code: `<AkCalendar
+  v-model="day"
+  :days="{ '2026-12-15': { level: 0.67, text: '67%' } }"
+  :min="firstDay"
+  :max="today"
+  :scale="['0%', '100%']"
+/>
+
+<!-- Schedule: marked days, nothing to pick -->
+<AkCalendar readonly :days="{ '2026-12-18': { marked: true, label: 'scheduled' } }" :min="today" />`,
+  },
+  'date-nav': {
+    title: 'DateNav',
+    lead: 'Steps through days, weeks or months. The slot replaces the label.',
+    code: `<AkDateNav
+  label="Today"
+  prev-label="Previous day"
+  next-label="Next day"
+  :next-disabled="isToday"
+  @prev="move(-1)"
+  @next="move(1)"
+/>`,
+  },
+  'week-strip': {
+    title: 'WeekStrip',
+    lead: 'A row of days to pick from. Today has a dot; each day may carry a short text.',
+    code: `<AkWeekStrip
+  v-model="day"
+  label="Choose a day"
+  :days="[{ date: '2026-12-15', text: '1:20' }, { date: '2026-12-16', name: 'Today' }]"
+/>`,
+  },
+  'progress': {
+    title: 'Progress',
+    lead: 'One fill, or one segment per step for small goals. Use `on-brand` on dark brand surfaces.',
+    code: `<AkProgress :value="60" label="Course progress" />
+<AkProgress :value="3" :max="5" segmented label="Goals" />
+<AkProgress :value="3" :max="5" segmented on-brand />`,
+  },
+  'divider': {
+    title: 'Divider',
+    lead: 'AkDivider separates two blocks. For the items of one block, put `.ak-divided` on the parent.',
+    code: `<AkDivider />
+<AkDivider label="or" />
+
+<div class="ak-divided">
+  <p>First</p>
+  <p>Second</p>
 </div>`,
   },
   'account-card': {
@@ -181,6 +257,38 @@ function failSync() {
           :action-label="signedIn ? 'Sign out' : 'Sign in with Google'"
           @action="signedIn = !signedIn"
         />
+        <template v-else-if="topic === 'calendar'">
+          <AkCalendar v-model="day" :days="history" :min="isoDay(-69)" :max="today" :scale="['0%', '100%']" />
+          <AkDivider label="readonly" />
+          <AkCalendar readonly :days="schedule" :min="today" />
+        </template>
+        <AkDateNav
+          v-else-if="topic === 'date-nav'"
+          :label="`Day ${step}`"
+          prev-label="Previous day"
+          next-label="Next day"
+          :next-disabled="step === 0"
+          @prev="step--"
+          @next="step++"
+        />
+        <AkWeekStrip v-else-if="topic === 'week-strip'" v-model="day" label="Choose a day" :days="week" />
+        <template v-else-if="topic === 'progress'">
+          <AkProgress :value="60" label="Course progress" />
+          <AkProgress :value="60" size="sm" color="var(--cat-3)" label="Category progress" />
+          <AkProgress :value="3" :max="5" segmented label="Goals" />
+          <div class="shared-brand">
+            <AkProgress :value="3" :max="5" segmented on-brand label="Goals on brand" />
+          </div>
+        </template>
+        <template v-else-if="topic === 'divider'">
+          <AkDivider />
+          <AkDivider label="or" />
+          <div class="ak-divided shared-divided">
+            <p>First item</p>
+            <p>Second item</p>
+            <p>Third item</p>
+          </div>
+        </template>
         <RouterLink v-else to="/demo/app" class="shared-link">Open the full-screen sample app</RouterLink>
       </div>
     </section>
@@ -198,6 +306,16 @@ function failSync() {
 <style scoped>
 .shared-preview {
   max-width: 420px;
+}
+
+.shared-brand {
+  padding: 18px;
+  border-radius: var(--card-radius);
+  background: var(--brand);
+}
+
+.shared-divided p {
+  padding: 12px 0;
 }
 
 .shared-link {

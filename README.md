@@ -158,6 +158,11 @@ const { mode, setMode, toggleMode } = useAkomaTheme({
 | `AkSearchField` | Search with clear button |
 | `AkSegmented` | Switch between 2–4 views |
 | `AkAppNav` | App navigation: bottom bar; side rail on desktop |
+| `AkCalendar` | One month of history or schedule |
+| `AkDateNav` | Previous / next through days or months |
+| `AkWeekStrip` | Row of days to pick from |
+| `AkProgress` | Progress bar, continuous or in segments |
+| `AkDivider` + `.ak-divided` | Lines between blocks and between items |
 | `AkAccountCard` | Account summary for Settings |
 | `AkToastHost` + `useToast` | Feedback with optional undo or retry |
 | `AkConfirmHost` + `useConfirm` | Promise-based confirmation |
