@@ -10,6 +10,10 @@ export const navGroups = [
     ],
   },
   {
+    title: 'Themes',
+    items: [{ path: '/themes/pine', name: 'pine', label: 'Pine' }],
+  },
+  {
     title: 'Components',
     items: [
       { path: '/components/ambient-bg', name: 'ambient-bg', label: 'AmbientBg' },
@@ -43,6 +47,7 @@ export const router = createRouter({
     { path: '/philosophy', component: () => import('./views/GuideView.vue') },
     { path: '/guides/:slug', component: () => import('./views/GuideView.vue') },
     { path: '/tokens', component: () => import('./views/TokensView.vue') },
+    { path: '/themes/pine', component: () => import('./views/PineView.vue') },
     { path: '/components/button', component: () => import('./views/ButtonView.vue') },
     { path: '/components/badge', component: () => import('./views/BadgeView.vue') },
     { path: '/components/chip', component: () => import('./views/ChipView.vue') },

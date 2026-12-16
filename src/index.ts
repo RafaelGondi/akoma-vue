@@ -2,6 +2,8 @@ import './styles/index.css'
 
 export { Akoma } from './plugin'
 export type { AkomaOptions } from './plugin'
+export { akomaLabels, setAkomaLabels } from './labels'
+export type { AkomaLabels } from './labels'
 export * from './components'
 export * from './types'
 export {
@@ -30,6 +32,7 @@ export {
 export type {
   ThemeMode,
   AkomaMood,
+  AkomaSkin,
   ApplyAkomaThemeOptions,
   UseAkomaThemeOptions,
 } from './composables/use-akoma-theme'

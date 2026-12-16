@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { computed, ref, useId } from 'vue'
 import type { InputSize } from '../types'
 
 const props = withDefaults(
@@ -15,12 +15,22 @@ const props = withDefaults(
     size?: InputSize
     autocomplete?: string
     name?: string
+    readonly?: boolean
+    inputmode?: 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url'
+    enterkeyhint?: 'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send'
+    maxlength?: number
+    pattern?: string
+    /** Number and date limits (`type="number"`, `type="date"`…) */
+    min?: string | number
+    max?: string | number
+    step?: string | number
   }>(),
   {
     modelValue: '',
     type: 'text',
     disabled: false,
     required: false,
+    readonly: false,
     size: 'md',
   },
 )
@@ -29,6 +39,7 @@ const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
 
+const controlRef = ref<HTMLInputElement | null>(null)
 const uid = useId()
 const inputId = computed(() => `ak-input-${uid}`)
 const hintId = computed(() => (props.hint || props.error ? `ak-input-hint-${uid}` : undefined))
@@ -37,6 +48,11 @@ function onInput(event: Event) {
   const target = event.target as HTMLInputElement
   emit('update:modelValue', target.value)
 }
+
+defineExpose({
+  focus: () => controlRef.value?.focus(),
+  select: () => controlRef.value?.select(),
+})
 </script>
 
 <template>
@@ -47,6 +63,7 @@ function onInput(event: Event) {
     </span>
     <input
       :id="inputId"
+      ref="controlRef"
       class="ak-field__control"
       :class="`ak-field__control--${size}`"
       :type="type"
@@ -56,6 +73,14 @@ function onInput(event: Event) {
       :required="required"
       :name="name"
       :autocomplete="autocomplete"
+      :readonly="readonly"
+      :inputmode="inputmode"
+      :enterkeyhint="enterkeyhint"
+      :maxlength="maxlength"
+      :pattern="pattern"
+      :min="min"
+      :max="max"
+      :step="step"
       :aria-invalid="!!error || undefined"
       :aria-describedby="hintId"
       @input="onInput"
@@ -101,6 +126,20 @@ function onInput(event: Event) {
 
 .ak-field__control::placeholder {
   color: var(--text-tertiary);
+}
+
+/* Native date fields on iOS keep an intrinsic width and centered text. */
+.ak-field__control[type='date'],
+.ak-field__control[type='time'],
+.ak-field__control[type='month'],
+.ak-field__control[type='datetime-local'] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+}
+
+.ak-field__control::-webkit-date-and-time-value {
+  text-align: left;
 }
 
 .ak-field__control--sm {

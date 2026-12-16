@@ -1,6 +1,7 @@
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 export type BadgeVariant = 'neutral' | 'accent' | 'success' | 'warning' | 'danger' | 'info'
+export type ListVariant = 'framed' | 'inset' | 'plain'
 export type InputSize = 'sm' | 'md' | 'lg'
 export type IconButtonVariant = 'ghost' | 'secondary' | 'danger'
 export type IconButtonSize = 'sm' | 'md' | 'lg'

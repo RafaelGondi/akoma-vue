@@ -52,6 +52,25 @@ Use `AkPageHeader` for this anatomy:
 
 Section-level chrome uses `AkSectionHeader`, not a second `.page-label`.
 
+## Pine skin
+
+`data-skin="pine"` (with `themes/pine.css`) is the shared look of the family's PWAs.
+It replaces some defaults described in this guide:
+
+| | Default | Pine |
+|---|---|---|
+| Page header | Label, large title, bottom border | 26px title, no border; one main action on the right |
+| Section title | 11px uppercase | 18px bold, sentence case |
+| List and card | Flat on `--bg`, 10px radius | Raised on `--bg-elevated`, 1px border, 20px radius |
+| Tab bar | Docked to the edge | Floating capsule |
+| Sheet from 760px | Bottom sheet | Centered dialog |
+| Side padding | 20px | 16px; 24px from 760px |
+
+- One brand color for the whole family. Logo, illustration and content tell products apart.
+- The five accent steps derive from `--accent`. An element that sets its own `--accent`
+  also needs `.ak-accent-scope`.
+- `--pine` and `--lime` are for brand surfaces (hero, account card), not for text on `--bg`.
+
 ## App shell
 
 Contract for phone-like PWAs:

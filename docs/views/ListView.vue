@@ -63,6 +63,19 @@ import {
   </section>
 
   <section class="docs-section reveal reveal-d2">
+    <h2 class="docs-section__title">Variants</h2>
+    <div class="docs-preview docs-preview--stack" style="max-width: 420px">
+      <template v-for="v in (['framed', 'inset', 'plain'] as const)" :key="v">
+        <AkSectionHeader :title="v" />
+        <AkList :variant="v">
+          <AkListRow interactive>First row</AkListRow>
+          <AkListRow interactive>Second row</AkListRow>
+        </AkList>
+      </template>
+    </div>
+  </section>
+
+  <section class="docs-section reveal reveal-d2">
     <h2 class="docs-section__title">SectionHeader</h2>
     <div class="docs-preview docs-preview--stack" style="max-width: 420px">
       <AkSectionHeader title="Registros de hoje" />

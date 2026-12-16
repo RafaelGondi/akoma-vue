@@ -50,6 +50,12 @@ When in doubt, follow these choices instead of improvising.
 - **Why:** One anatomy across apps; primary action never scrolls away
 - **Rejected:** Per-app header CSS forks; FAB inside the scroll container
 
+## Skins
+
+- **Choice:** Product-family identity ships as an opt-in stylesheet (`themes/pine.css` + `data-skin`)
+- **Why:** Four apps had copied the same overrides of internal `.ak-*` classes; defaults must stay stable for everyone else
+- **Rejected:** Changing the App mood for all consumers; one `identity.css` per app; a second design system
+
 ## API
 
 - **Choice:** Vue 3 + TS; props in English; CSS variables; no Tailwind in the library

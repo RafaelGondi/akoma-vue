@@ -11,6 +11,7 @@ const props = withDefaults(
     disabled?: boolean
     required?: boolean
     rows?: number
+    maxlength?: number
     name?: string
   }>(),
   {
@@ -50,6 +51,7 @@ function onInput(event: Event) {
       :required="required"
       :name="name"
       :rows="rows"
+      :maxlength="maxlength"
       :aria-invalid="!!error || undefined"
       :aria-describedby="hintId"
       @input="onInput"

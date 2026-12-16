@@ -1,0 +1,223 @@
+/* Akoma — Pine skin (opt-in)
+ *
+ * Shared identity for a family of personal PWAs: pine green, lime, raised
+ * cards and a floating tab bar. Import after `style.css` and turn it on at
+ * the root; nothing changes for products that do neither.
+ *
+ *   import '@rafael_dias/akoma/style.css'
+ *   import '@rafael_dias/akoma/themes/pine.css'
+ *   <html data-mood="app" data-skin="pine">
+ *
+ * Repeated attributes only raise specificity above mood, accent (which uses
+ * up to three selectors in dark mode) and component styles.
+ * Fonts are not loaded here: bundle DM Sans in the app and set --font-body.
+ */
+
+[data-skin='pine'][data-skin] {
+  --bg: #f4f7f2;
+  --bg-elevated: #fffefa;
+  --bg-soft: #e9ede3;
+  --bg-muted: #e2e8dc;
+  --bg-tinted: #e2f1df;
+
+  --text: #132f29;
+  --text-secondary: #445f55;
+  --text-tertiary: #576c62;
+
+  --border: #d9e1d5;
+
+  --accent: #12624d;
+  --accent-ink: #10533f;
+  --accent-hover: #0c4232;
+  --accent-soft: #dbefda;
+  --accent-contrast: #ffffff;
+  --orb-1: rgba(18, 98, 77, 0.08);
+
+  /* Brand surfaces (hero, account card): the same in light and dark. */
+  --pine: #123f35;
+  --lime: #d6fa83;
+
+  --text-display-md: 26px;
+  --text-display-lg: 26px;
+
+  --radius-md: 13px;
+  --radius-lg: 20px;
+  --card-radius: 20px;
+  --field-radius: 13px;
+  --card-bg: var(--bg-elevated);
+  --card-border: var(--border);
+
+  --page-pad-x: 16px;
+  --page-pad-top: 20px;
+
+  --nav-glass: #fffefaf5;
+  --nav-shadow: 0 6px 24px #0c382016;
+
+  color: var(--text);
+}
+
+[data-skin='pine'][data-skin][data-theme='dark'][data-theme] {
+  --bg: #0e1c19;
+  --bg-elevated: #182b26;
+  --bg-soft: #20352e;
+  --bg-muted: #2c413b;
+  --bg-tinted: #234237;
+
+  --text: #f3f7ee;
+  --text-secondary: #c3d7cc;
+  --text-tertiary: #a4beb0;
+
+  --border: #324b41;
+
+  --accent: #c5ee89;
+  --accent-ink: #d6fa83;
+  --accent-hover: #c5ee89;
+  --accent-soft: #304d39;
+  --accent-contrast: #123428;
+  --orb-1: rgba(197, 238, 137, 0.05);
+
+  --cat-1: #82bde4;
+  --cat-2: #b09ee9;
+  --cat-3: #efb06a;
+  --cat-4: #83c99d;
+  --cat-5: #f190aa;
+  --cat-6: #bcb59f;
+
+  --nav-glass: #162823f5;
+  --nav-shadow: 0 6px 24px #00000040;
+}
+
+/**
+ * The scale follows --accent. Custom properties resolve where they are
+ * declared, so an element that sets its own --accent (a habit or subject
+ * color) also needs .ak-accent-scope to get matching steps.
+ */
+[data-skin='pine'][data-skin][data-skin][data-skin],
+[data-skin='pine'][data-skin] .ak-accent-scope {
+  --accent-lighter: color-mix(in srgb, var(--accent) 55%, var(--bg-elevated));
+  --accent-light: color-mix(in srgb, var(--accent) 78%, var(--bg-elevated));
+  --accent-dark: color-mix(in srgb, var(--accent) 70%, var(--text));
+  --accent-darker: color-mix(in srgb, var(--accent) 40%, var(--text));
+}
+
+/* --- Page chrome --- */
+
+[data-skin='pine'][data-skin] .page-title {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+[data-skin='pine'][data-skin] .ak-page-header {
+  padding-bottom: var(--space-3);
+  border-bottom: 0;
+}
+
+[data-skin='pine'][data-skin] .ak-page-header__top {
+  align-items: center;
+}
+
+[data-skin='pine'][data-skin] .ak-page-header__actions {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+[data-skin='pine'][data-skin] .ak-section-header__title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+/* --- Lists: raised card, rows separated by an inset line --- */
+
+[data-skin='pine'][data-skin] .ak-list--framed {
+  --list-bg: var(--bg-elevated);
+  --list-divider-inset: var(--space-4);
+  padding-block: var(--space-1);
+}
+
+/* --- Tab bar: floating capsule --- */
+
+[data-skin='pine'][data-skin] .ak-tab-bar {
+  padding: 0 8px calc(8px + var(--safe-bottom));
+  border: 0;
+  background: linear-gradient(transparent, var(--bg) 75%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+[data-skin='pine'][data-skin] .ak-tab-bar__track {
+  max-width: min(560px, var(--shell-max));
+  padding-inline: 4px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--nav-glass);
+  box-shadow: var(--nav-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Longer labels take the room that short ones leave. */
+[data-skin='pine'][data-skin] .ak-tab-bar__item {
+  flex: 1 1 auto;
+  padding-inline: 2px;
+}
+
+[data-skin='pine'][data-skin] .ak-tab-bar__icon {
+  max-width: 100%;
+}
+
+[data-skin='pine'][data-skin] .ak-tab-bar__label {
+  opacity: 1;
+}
+
+[data-skin='pine'][data-skin] .ak-app-scroll {
+  scroll-padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 16px);
+}
+
+/* --- Wide screens --- */
+
+@media (min-width: 760px) {
+  [data-skin='pine'][data-skin] {
+    --page-pad-x: 24px;
+    --page-pad-top: 32px;
+  }
+
+  /* Sheet becomes a centered dialog. */
+  [data-skin='pine'][data-skin] .ak-sheet {
+    top: 50%;
+    bottom: auto;
+    max-width: 520px;
+    max-height: min(86dvh, 760px);
+    padding-block: var(--space-5) 0;
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-lg);
+  }
+
+  [data-skin='pine'][data-skin] .ak-sheet__handle-wrap {
+    display: none;
+  }
+
+  [data-skin='pine'][data-skin] .ak-sheet-slide-enter-active,
+  [data-skin='pine'][data-skin] .ak-sheet-slide-leave-active {
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s var(--ease-out-expo);
+  }
+
+  [data-skin='pine'][data-skin] .ak-sheet-slide-enter-from,
+  [data-skin='pine'][data-skin] .ak-sheet-slide-leave-to {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skin='pine'][data-skin] .ak-sheet-slide-enter-active,
+  [data-skin='pine'][data-skin] .ak-sheet-slide-leave-active {
+    transition: none;
+  }
+}

@@ -96,6 +96,24 @@ import { accentPaletteIds, applyAccentPalette } from '@rafael_dias/akoma'
 applyAccentPalette(document.documentElement, 'teal')
 ```
 
+### Pine skin (opt-in)
+
+Shared identity for a family of personal PWAs: pine green, lime, raised cards and
+a floating tab bar. Nothing changes unless you import it *and* set the attribute.
+
+```ts
+import '@rafael_dias/akoma/style.css'
+import '@rafael_dias/akoma/themes/pine.css'
+
+useAkomaTheme({ mood: 'app', skin: 'pine', storageKey: 'my-app-theme' })
+```
+
+### Built-in text
+
+```ts
+app.use(Akoma, { labels: { close: 'Fechar', primaryNav: 'Principal' } })
+```
+
 ### Completion intensity (v0.8.6)
 
 Map a 0–1 rate to the five accent shades for heatmaps and progress fills:

@@ -4,13 +4,14 @@
  * Prefer over centered modals in mood `app` PWAs.
  */
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { akomaLabels } from '../labels'
 import AkIconButton from './AkIconButton.vue'
 
 const props = withDefaults(
   defineProps<{
     open: boolean
     title?: string
-    /** Accessible label for the close control */
+    /** Accessible label for the close control (default: `labels.close`) */
     closeLabel?: string
     /** Show header close button when a title is present */
     showClose?: boolean
@@ -18,7 +19,6 @@ const props = withDefaults(
     dismissible?: boolean
   }>(),
   {
-    closeLabel: 'Close',
     showClose: true,
     dismissible: true,
   },
@@ -156,7 +156,7 @@ function onHandleTouchEnd(e: TouchEvent) {
               v-if="showClose && title"
               variant="secondary"
               size="sm"
-              :label="closeLabel"
+              :label="closeLabel ?? akomaLabels.close"
               icon="x-outline"
               @click="close"
             />
@@ -236,7 +236,9 @@ function onHandleTouchEnd(e: TouchEvent) {
 
 .ak-sheet__body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 

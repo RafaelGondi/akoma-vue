@@ -9,6 +9,7 @@ import {
   toRef,
   watch,
 } from 'vue'
+import { akomaLabels } from '../labels'
 import { TAB_BAR_KEY } from './tab-bar-context'
 
 const props = defineProps<{
@@ -77,7 +78,7 @@ provide(TAB_BAR_KEY, {
 </script>
 
 <template>
-  <nav class="ak-tab-bar" aria-label="Primary">
+  <nav class="ak-tab-bar" :aria-label="akomaLabels.primaryNav">
     <div ref="trackRef" class="ak-tab-bar__track" role="tablist">
       <span
         class="ak-tab-bar__indicator"

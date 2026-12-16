@@ -118,8 +118,12 @@ const rowClasses = computed(() => [
   list-style: none;
 }
 
-.ak-list-row-item--divider:not(:last-child) {
-  border-bottom: 1px solid var(--border);
+.ak-list-row-item--divider:not(:last-child)::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-inline: var(--list-divider-inset, 0px);
+  background: var(--border);
 }
 
 .ak-list-row {
@@ -128,18 +132,18 @@ const rowClasses = computed(() => [
   gap: var(--space-3);
   width: 100%;
   text-align: left;
-  background: var(--bg);
+  background: var(--list-bg, var(--bg));
   border: 0;
   color: inherit;
   font: inherit;
 }
 
 .ak-list-row--pad-sm {
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--list-row-pad-x, var(--space-4));
 }
 
 .ak-list-row--pad-md {
-  padding: var(--space-4);
+  padding: var(--space-4) var(--list-row-pad-x, var(--space-4));
 }
 
 .ak-list-row--interactive {
