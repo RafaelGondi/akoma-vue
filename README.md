@@ -77,12 +77,13 @@ document.documentElement.dataset.accent = 'teal' // optional brand color
 
 ### Accent palettes (v0.8)
 
-Eight named palettes — apps are not locked to purple. Mood controls shape; accent controls brand color.
+Twelve named palettes. Mood controls shape; accent controls brand color.
 Each palette exposes five chromatic shades: `--accent-lighter`, `--accent-light`, `--accent`, `--accent-dark`, `--accent-darker`.
 
 | Palette | Use for |
 |---------|---------|
-| `violet` | Default App |
+| `pine` | Default App: deep pine with lime |
+| `violet` | Creative tools |
 | `evergreen` | Default Site |
 | `teal` | Productivity, study, wellness |
 | `ocean` | Data, analytics |
@@ -96,22 +97,10 @@ import { accentPaletteIds, applyAccentPalette } from '@rafael_dias/akoma'
 applyAccentPalette(document.documentElement, 'teal')
 ```
 
-### Pine skin (opt-in)
-
-Shared identity for a family of personal PWAs: pine green, lime, raised cards and
-a floating tab bar. Nothing changes unless you import it *and* set the attribute.
-
-```ts
-import '@rafael_dias/akoma/style.css'
-import '@rafael_dias/akoma/themes/pine.css'
-
-useAkomaTheme({ mood: 'app', skin: 'pine', storageKey: 'my-app-theme' })
-```
-
 ### Built-in text
 
 ```ts
-app.use(Akoma, { labels: { close: 'Fechar', primaryNav: 'Principal' } })
+app.use(Akoma, { labels: { close: 'Fechar', undo: 'Desfazer', cancel: 'Cancelar' } })
 ```
 
 ### Completion intensity (v0.8.6)
@@ -159,15 +148,22 @@ const { mode, setMode, toggleMode } = useAkomaTheme({
 | `AkChip` | Filter & category chips |
 | `AkCard` | Flat surface with slots |
 | `AkList` / `AkListRow` | Grouped flat rows |
-| `AkSectionHeader` | Uppercase section labels |
+| `AkSectionHeader` | Section titles |
 | `AkProgress` | Progress bars |
 | `AkDivider` | Section separators |
 | `AkSwitch` | Toggle settings |
 | `AkTabBar` / `AkTabBarItem` | Bottom navigation (Cuida icons) |
-| `AkSheet` | Mobile bottom sheet for detail/forms |
+| `AkSheet` | Bottom sheet; centered dialog from 760px |
 | `AkPageHeader` | Page chrome — label / title / meta / actions |
 | `AkFab` | Floating primary action above the tab bar |
-| `AkInput` | Labeled text field |
+| `AkInput` | Labeled text, number or date field |
+| `AkSelect` | Labeled native select |
+| `AkSearchField` | Search with clear button |
+| `AkSegmented` | Switch between 2–4 views |
+| `AkAppNav` | App navigation: bottom bar, side rail from 900px |
+| `AkAccountCard` | Account summary for Settings |
+| `AkToastHost` + `useToast` | Feedback with optional undo or retry |
+| `AkConfirmHost` + `useConfirm` | Promise-based confirmation |
 | `AkTextarea` | Multi-line field |
 | `AkEmptyState` | Empty list placeholder |
 | `AkShimmer` | Loading skeleton |

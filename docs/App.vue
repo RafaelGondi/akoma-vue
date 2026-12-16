@@ -3,7 +3,8 @@ import DocsLayout from './layouts/DocsLayout.vue'
 </script>
 
 <template>
-  <DocsLayout>
+  <RouterView v-if="$route.meta.bare" />
+  <DocsLayout v-else>
     <RouterView />
   </DocsLayout>
 </template>

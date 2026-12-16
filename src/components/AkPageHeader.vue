@@ -86,21 +86,21 @@ defineSlots<{
   padding:
     calc(var(--page-pad-top) + var(--safe-top))
     var(--page-pad-x)
-    var(--space-4);
+    var(--header-pad-bottom);
   background: var(--bg);
 }
 
 .ak-page-header--bordered {
-  border-bottom: 1px solid var(--border);
+  border-bottom: var(--header-border) solid var(--border);
 }
 
-.ak-page-header--flush {
+[data-mood='site'] .ak-page-header--flush {
   padding-bottom: var(--space-6);
 }
 
 .ak-page-header__top {
   display: flex;
-  align-items: flex-start;
+  align-items: var(--header-align);
   justify-content: space-between;
   gap: var(--space-4);
 }
@@ -129,10 +129,10 @@ defineSlots<{
   display: flex;
   flex-shrink: 0;
   gap: var(--space-1);
-  margin-top: var(--space-1);
-  padding: 2px;
+  margin-top: var(--header-actions-offset);
+  padding: var(--header-actions-pad);
   border-radius: var(--radius-md);
-  background: var(--bg-soft);
+  background: var(--header-actions-bg);
 }
 
 .ak-page-header__body {

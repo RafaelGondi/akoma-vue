@@ -15,7 +15,7 @@ import {
     <span class="page-label">Components</span>
     <h1 class="page-title">List</h1>
     <p class="docs-lead">
-      Flat grouped rows for subjects, tasks, and settings — Asana-style, no floating cards.
+      Grouped rows for subjects, tasks, and settings — one card per group, not per row.
     </p>
   </header>
 
@@ -65,7 +65,7 @@ import {
   <section class="docs-section reveal reveal-d2">
     <h2 class="docs-section__title">Variants</h2>
     <div class="docs-preview docs-preview--stack" style="max-width: 420px">
-      <template v-for="v in (['framed', 'inset', 'plain'] as const)" :key="v">
+      <template v-for="v in (['framed', 'plain'] as const)" :key="v">
         <AkSectionHeader :title="v" />
         <AkList :variant="v">
           <AkListRow interactive>First row</AkListRow>
@@ -80,7 +80,7 @@ import {
     <div class="docs-preview docs-preview--stack" style="max-width: 420px">
       <AkSectionHeader title="Registros de hoje" />
       <p style="font-size: 14px; color: var(--text-secondary)">
-        Uppercase labels with optional action slot — pairs with lists and forms.
+        Section titles with optional action slot — pairs with lists and forms.
       </p>
     </div>
   </section>

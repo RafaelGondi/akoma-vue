@@ -66,7 +66,7 @@ const completionSteps: Array<{ name: string; shade: CompletionShade }> = [
     <h2 class="docs-section__title">Accent palettes</h2>
     <p class="docs-section__desc" style="margin-bottom: 16px">
       Use the accent picker in the toolbar, or set <code>data-accent="teal"</code> on
-      <code>html</code>. Without it, App defaults to violet and Site to evergreen.
+      <code>html</code>. Without it, App defaults to pine and Site to evergreen.
     </p>
     <div class="docs-swatch-grid">
       <div v-for="id in accentPaletteIds" :key="id" class="docs-swatch">

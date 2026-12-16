@@ -6,9 +6,18 @@
  * lighter · light · base · dark · darker
  */
 export const accentPalettes = {
+  pine: {
+    label: 'Pine',
+    description: 'Deep pine with lime — default for App mood.',
+    sample: '#12624d',
+    lighter: '#7da89b',
+    light: '#468473',
+    dark: '#125342',
+    darker: '#134337',
+  },
   violet: {
     label: 'Violet',
-    description: 'Mineral violet — default for App mood.',
+    description: 'Mineral violet for creative tools.',
     sample: '#8375cc',
     lighter: '#c5bee5',
     light: '#a59ad8',
@@ -119,7 +128,7 @@ export type AccentPalette = keyof typeof accentPalettes
 export const accentPaletteIds = Object.keys(accentPalettes) as AccentPalette[]
 
 /** App mood default when no data-accent is set */
-export const appDefaultAccent: AccentPalette = 'violet'
+export const appDefaultAccent: AccentPalette = 'pine'
 
 /** Site mood default when no data-accent is set */
 export const siteDefaultAccent: AccentPalette = 'evergreen'

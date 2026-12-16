@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import {
   AkBadge,
   AkButton,
@@ -28,30 +28,37 @@ const name = ref('Morning walk')
 const goal = ref('30')
 const date = ref('2026-12-16')
 const open = ref(false)
+
+/** The frames set their own attributes, so they mirror the toolbar's accent. */
+const root = document.documentElement
+const accent = ref(root.dataset.accent)
+const observer = new MutationObserver(() => { accent.value = root.dataset.accent })
+onMounted(() => observer.observe(root, { attributeFilter: ['data-accent'] }))
+onUnmounted(() => observer.disconnect())
 </script>
 
 <template>
   <header class="docs-page-header reveal">
-    <span class="page-label">Themes</span>
-    <h1 class="page-title">Pine</h1>
+    <span class="page-label">Foundation</span>
+    <h1 class="page-title">App preview</h1>
     <p class="docs-lead">
-      Opt-in skin for a family of personal PWAs: pine green, lime, raised cards
-      and a floating tab bar. Products that don't import it keep the defaults.
+      The default mood, in light and dark. Change <strong>Accent</strong> in the
+      toolbar: only the color moves, never the shape of the components.
     </p>
   </header>
 
   <section class="docs-section reveal reveal-d1">
     <h2 class="docs-section__title">Light and dark</h2>
-    <div class="pine-grid">
+    <div class="preview-grid">
       <div
         v-for="mode in modes"
         :key="mode"
-        class="pine-phone"
+        class="preview-phone"
         data-mood="app"
-        data-skin="pine"
+        :data-accent="accent"
         :data-theme="mode"
       >
-        <div class="pine-phone__scroll">
+        <div class="preview-phone__scroll">
           <AkPageHeader title="Today">
             <template #actions>
               <AkButton size="sm">
@@ -60,8 +67,8 @@ const open = ref(false)
             </template>
           </AkPageHeader>
 
-          <div class="pine-body">
-            <div class="pine-row">
+          <div class="preview-body">
+            <div class="preview-row">
               <AkChip :active="filter === 'all'" @click="filter = 'all'">
                 All
               </AkChip>
@@ -105,20 +112,20 @@ const open = ref(false)
 
             <div>
               <AkSectionHeader title="Completion scale" />
-              <div class="pine-shades">
+              <div class="preview-shades">
                 <span v-for="s in shades" :key="s" :class="`ak-completion-shade--${s}`" />
               </div>
-              <div class="pine-shades ak-accent-scope" style="--accent: #8280d3">
+              <div class="preview-shades ak-accent-scope" style="--accent: #8280d3">
                 <span v-for="s in shades" :key="s" :class="`ak-completion-shade--${s}`" />
               </div>
             </div>
 
             <AkCard>
-              <div class="pine-fields">
+              <div class="preview-fields">
                 <AkInput v-model="name" label="Name" />
                 <AkInput v-model="goal" label="Goal (minutes)" type="number" inputmode="numeric" min="1" max="600" />
                 <AkInput v-model="date" label="Starts on" type="date" />
-                <div class="pine-row">
+                <div class="preview-row">
                   <AkButton @click="open = true">
                     Open sheet
                   </AkButton>
@@ -144,7 +151,7 @@ const open = ref(false)
     </div>
 
     <AkSheet v-model:open="open" title="Edit habit">
-      <div class="pine-sheet">
+      <div class="preview-sheet">
         <AkInput v-model="name" label="Name" />
         <AkButton block @click="open = false">
           Save
@@ -156,13 +163,12 @@ const open = ref(false)
   <section class="docs-section reveal reveal-d2">
     <h2 class="docs-section__title">Usage</h2>
     <p class="docs-section__desc">
-      Pick <strong>Skin: Pine</strong> in the toolbar to see it on every component page.
+      Try the <RouterLink to="/demo/app" class="preview-link">full-screen sample app</RouterLink>.
     </p>
     <pre class="docs-code"><code>import '@rafael_dias/akoma/style.css'
-import '@rafael_dias/akoma/themes/pine.css'
 
-app.use(Akoma, { labels: { close: 'Fechar', primaryNav: 'Principal' } })
-useAkomaTheme({ mood: 'app', skin: 'pine', storageKey: 'my-app-theme' })</code></pre>
+app.use(Akoma, { labels: { close: 'Fechar', undo: 'Desfazer', cancel: 'Cancelar' } })
+useAkomaTheme({ mood: 'app', accent: 'pine', storageKey: 'my-app-theme' })</code></pre>
     <p class="docs-section__desc">
       An element that sets its own <code>--accent</code> needs
       <code>.ak-accent-scope</code> so the five steps follow it.
@@ -171,14 +177,19 @@ useAkomaTheme({ mood: 'app', skin: 'pine', storageKey: 'my-app-theme' })</code><
 </template>
 
 <style scoped>
-.pine-grid {
+.preview-link {
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+
+.preview-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 20px;
 }
 
 /* `transform` makes the fixed tab bar stay inside the frame. */
-.pine-phone {
+.preview-phone {
   position: relative;
   height: 760px;
   overflow: hidden;
@@ -186,46 +197,47 @@ useAkomaTheme({ mood: 'app', skin: 'pine', storageKey: 'my-app-theme' })</code><
   border: 1px solid var(--border);
   border-radius: 28px;
   background: var(--bg);
+  color: var(--text);
 }
 
-.pine-phone__scroll {
+.preview-phone__scroll {
   height: 100%;
   overflow-y: auto;
   padding-bottom: calc(var(--nav-height) + 28px);
 }
 
-.pine-body {
+.preview-body {
   display: grid;
   gap: 24px;
   padding: 8px var(--page-pad-x) 0;
 }
 
-.pine-row {
+.preview-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
-.pine-sheet {
+.preview-sheet {
   display: grid;
   gap: 16px;
   padding: 4px 20px 24px;
 }
 
-.pine-fields {
+.preview-fields {
   display: grid;
   gap: 16px;
 }
 
-.pine-shades {
+.preview-shades {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   margin-top: 6px;
 }
 
-.pine-shades span {
+.preview-shades span {
   height: 36px;
   border-radius: 10px;
 }

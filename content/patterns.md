@@ -3,7 +3,7 @@
 Conventions for mobile-first PWAs built on Akoma. Extracted from real product use
 (Habitify and siblings) — things that lived as implicit convention before this guide.
 
-Accent-agnostic: every rule below works with `violet`, `teal`, `evergreen`, `slate`, etc.
+Accent-agnostic: every rule below works with `pine`, `violet`, `teal`, `evergreen`, `slate`, etc.
 
 ## Page tone vs editorial type
 
@@ -52,24 +52,22 @@ Use `AkPageHeader` for this anatomy:
 
 Section-level chrome uses `AkSectionHeader`, not a second `.page-label`.
 
-## Pine skin
+## Look of the App mood
 
-`data-skin="pine"` (with `themes/pine.css`) is the shared look of the family's PWAs.
-It replaces some defaults described in this guide:
+| Piece | Rule |
+|---|---|
+| Page header | 26px title, no border; at most one main action on the right |
+| Section title | 18px bold, sentence case |
+| List and card | Raised on `--bg-elevated`, 1px border, 20px radius |
+| Tab bar | Floating capsule; side rail from 900px with `AkAppNav` |
+| Sheet | Bottom sheet; centered dialog from 760px |
+| Side padding | 16px; 24px from 760px |
 
-| | Default | Pine |
-|---|---|---|
-| Page header | Label, large title, bottom border | 26px title, no border; one main action on the right |
-| Section title | 11px uppercase | 18px bold, sentence case |
-| List and card | Flat on `--bg`, 10px radius | Raised on `--bg-elevated`, 1px border, 20px radius |
-| Tab bar | Docked to the edge | Floating capsule |
-| Sheet from 760px | Bottom sheet | Centered dialog |
-| Side padding | 20px | 16px; 24px from 760px |
+`data-accent` changes color only. Nothing in this table depends on it.
 
-- One brand color for the whole family. Logo, illustration and content tell products apart.
-- The five accent steps derive from `--accent`. An element that sets its own `--accent`
-  also needs `.ak-accent-scope`.
-- `--pine` and `--lime` are for brand surfaces (hero, account card), not for text on `--bg`.
+- `--brand`, `--brand-glow`, `--brand-mark` and `--on-brand` paint brand surfaces (hero,
+  account card). They follow the accent and stay the same in light and dark.
+- An element that sets its own `--accent` also needs `.ak-accent-scope` to get matching steps.
 
 ## App shell
 
@@ -138,17 +136,17 @@ const color = completionShadeColor(shade) // 'var(--accent-dark)'
 | 75–99% | `dark` | `.ak-completion-shade--dark` |
 | 100% | `darker` | `.ak-completion-shade--darker` |
 
-More complete → deeper. Remains correct when the product changes `data-accent`.
+More complete → stands out more: deeper in light, brighter in dark. Remains correct when the product changes `data-accent`.
 
 Do **not** remap `--accent: var(--accent-light)` globally — that collapses the scale.
 
 ## Sheets (`AkSheet`)
 
-Mobile detail and forms open in a **bottom sheet**, not a centered modal.
+Detail and forms open in a **bottom sheet** on phones and a centered dialog from 760px.
 
 - Surface: `--bg-elevated` + `--shadow-md` (rare elevation — allowed here and on toasts)
 - Handle + swipe-down to dismiss
-- Width capped to `--shell-max`, centered
+- Width capped to `--shell-max` on phones, 520px as a dialog
 - Domain content stays in the app; the shell is Akoma’s
 
 ```vue
@@ -157,7 +155,27 @@ Mobile detail and forms open in a **bottom sheet**, not a centered modal.
 </AkSheet>
 ```
 
-Confirm destructive actions with a sheet + `AkButton variant="danger"`, not `window.confirm`.
+Confirm irreversible actions with `useConfirm`, never `window.confirm`.
+
+## Actions and feedback
+
+| Situation | Use |
+|---|---|
+| Reversible (complete, archive, remove from list) | Do it at once, `useToast().undo(...)` |
+| Irreversible (delete with history, replace data) | `useConfirm()`: title = action, message = consequence, button = verb |
+| Invalid field | `error` on the field |
+| Failed operation | Toast with a retry action and a `key`, so repeats don't stack |
+| New app version | `notice` on the Settings item of `AkAppNav`; no banner over content |
+
+## Choosing a control
+
+| Need | Control |
+|---|---|
+| Switch views of one screen (2–4) | `AkSegmented`, at most one per screen |
+| Filter a list | `AkChip` |
+| Pick among many options | `AkSelect` |
+| Turn on or off | `AkSwitch` |
+| Find by text | `AkSearchField` |
 
 ## Floating primary (`AkFab`)
 
@@ -202,7 +220,7 @@ Shadows are exceptional:
 7. Intensity / heatmaps use the five accent shades
 8. Overlays use `AkSheet`
 9. Toast above the tab bar (not native alerts for routine feedback)
-10. `AkTabBar` with Cuida icons
+10. `AkAppNav` with Cuida icons (side rail from 900px)
 11. `theme-color` follows light/dark (ideally derived from `--bg`)
 12. Tokens for color/space — no brand hex in UI CSS
 13. Motion with purpose + `prefers-reduced-motion`

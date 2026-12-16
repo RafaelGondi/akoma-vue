@@ -9,7 +9,6 @@ const sidebarOpen = ref(false)
 const theme = ref<'light' | 'dark'>('light')
 const mood = ref<'app' | 'site'>('app')
 const accent = ref<AccentPalette | 'auto'>('auto')
-const skin = ref<'none' | 'pine'>('none')
 
 function applyTheme(next: 'light' | 'dark') {
   theme.value = next
@@ -41,16 +40,6 @@ function applyAccent(next: AccentPalette | 'auto') {
   localStorage.setItem('akoma-docs-accent', next)
 }
 
-function applySkin(next: 'none' | 'pine') {
-  skin.value = next
-  if (next === 'pine') {
-    document.documentElement.dataset.skin = 'pine'
-  } else {
-    delete document.documentElement.dataset.skin
-  }
-  localStorage.setItem('akoma-docs-skin', next)
-}
-
 function toggleTheme() {
   applyTheme(theme.value === 'light' ? 'dark' : 'light')
 }
@@ -69,9 +58,6 @@ onMounted(() => {
     applyAccent('auto')
   } else if (accentPaletteIds.includes(savedAccent as AccentPalette)) {
     applyAccent(savedAccent as AccentPalette)
-  }
-  if (localStorage.getItem('akoma-docs-skin') === 'pine') {
-    applySkin('pine')
   }
 })
 
@@ -148,17 +134,6 @@ watch(
             <option v-for="id in accentPaletteIds" :key="id" :value="id">
               Accent: {{ accentPalettes[id].label }}
             </option>
-          </select>
-        </label>
-        <label class="docs-accent-picker">
-          <span class="sr-only">Skin</span>
-          <select
-            :value="skin"
-            class="docs-accent-picker__select"
-            @change="applySkin(($event.target as HTMLSelectElement).value as 'none' | 'pine')"
-          >
-            <option value="none">Skin: None</option>
-            <option value="pine">Skin: Pine</option>
           </select>
         </label>
         <button type="button" class="docs-theme-toggle tap-scale" @click="toggleTheme">

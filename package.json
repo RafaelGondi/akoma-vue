@@ -31,7 +31,6 @@
     "./base.css": "./src/styles/base.css",
     "./motion.css": "./src/styles/motion.css",
     "./accent-palettes.css": "./src/styles/accent-palettes.css",
-    "./themes/pine.css": "./src/styles/themes/pine.css",
     "./completion-shade.css": "./src/styles/completion-shade.css",
     "./content/*": "./content/*"
   },

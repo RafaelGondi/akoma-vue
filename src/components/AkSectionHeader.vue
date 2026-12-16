@@ -31,13 +31,13 @@ defineSlots<{
 
 .ak-section-header__title {
   margin: 0;
-  color: var(--text-tertiary);
-  font-family: var(--font-body);
-  font-size: var(--text-2xs);
+  color: var(--section-title-color);
+  font-family: var(--font-display);
+  font-size: var(--section-title-size);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--section-title-tracking);
   line-height: 1.3;
-  text-transform: uppercase;
+  text-transform: var(--section-title-transform);
 }
 
 .ak-section-header__action {

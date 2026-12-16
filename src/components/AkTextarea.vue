@@ -62,80 +62,15 @@ function onInput(event: Event) {
   </label>
 </template>
 
+<style scoped src="./field.css"></style>
+
 <style scoped>
-.ak-field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  width: 100%;
-}
-
-.ak-field__label {
-  color: var(--text);
-  font-size: var(--text-sm);
-  font-weight: 650;
-  letter-spacing: -0.005em;
-}
-
-.ak-field__required {
-  color: var(--danger);
-  margin-left: 2px;
-}
-
 .ak-field__control {
-  width: 100%;
   min-height: 100px;
   padding: 12px 15px;
   font-size: var(--text-base);
   line-height: 1.6;
-  border-radius: var(--field-radius);
-  background: var(--field-bg);
-  border: 1px solid var(--field-border);
-  color: var(--text);
-  outline: none;
   resize: vertical;
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition),
-    background-color var(--transition);
-}
-
-.ak-field__control::placeholder {
-  color: var(--text-tertiary);
-}
-
-.ak-field__control:hover:not(:disabled):not(:focus) {
-  background: var(--field-bg-hover);
-  border-color: var(--control-border);
-}
-
-.ak-field__control:focus {
-  background: var(--bg-elevated);
-  border-color: var(--accent);
-  box-shadow: var(--focus-ring);
-}
-
-.ak-field--error .ak-field__control {
-  border-color: var(--danger);
-  background: var(--bg-elevated);
-}
-
-.ak-field--error .ak-field__control:focus {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 14%, transparent);
-}
-
-.ak-field--disabled {
-  opacity: 0.6;
-}
-
-.ak-field__hint {
-  padding-left: 1px;
-  font-size: var(--text-xs);
-  color: var(--text-tertiary);
-}
-
-.ak-field--error .ak-field__hint {
-  color: var(--danger);
 }
 
 /* iOS Safari zooms the viewport on focus of any field under 16px */

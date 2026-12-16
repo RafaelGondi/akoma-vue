@@ -14,6 +14,8 @@ import { TAB_BAR_KEY } from './tab-bar-context'
 
 const props = defineProps<{
   modelValue: string
+  /** Expose items as page navigation (`aria-current`) instead of tabs */
+  navigation?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -71,6 +73,7 @@ watch(
 
 provide(TAB_BAR_KEY, {
   active: toRef(props, 'modelValue'),
+  navigation: toRef(props, 'navigation'),
   select: (value: string) => emit('update:modelValue', value),
   register,
   unregister,
@@ -79,7 +82,7 @@ provide(TAB_BAR_KEY, {
 
 <template>
   <nav class="ak-tab-bar" :aria-label="akomaLabels.primaryNav">
-    <div ref="trackRef" class="ak-tab-bar__track" role="tablist">
+    <div ref="trackRef" class="ak-tab-bar__track" :role="navigation ? undefined : 'tablist'">
       <span
         class="ak-tab-bar__indicator"
         :class="{ 'ak-tab-bar__indicator--ready': indicator.ready }"
@@ -101,12 +104,9 @@ provide(TAB_BAR_KEY, {
   inset-inline: 0;
   bottom: 0;
   z-index: 50;
-  padding-bottom: var(--safe-bottom);
+  padding: 0 8px calc(8px + var(--safe-bottom));
   pointer-events: none;
-  background: var(--nav-glass);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-top: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+  background: linear-gradient(transparent, var(--bg) 75%);
 }
 
 .ak-tab-bar__track {
@@ -114,9 +114,16 @@ provide(TAB_BAR_KEY, {
   display: flex;
   align-items: stretch;
   width: 100%;
-  max-width: var(--shell-max);
+  max-width: min(560px, var(--shell-max));
   min-height: var(--nav-height);
   margin: 0 auto;
+  padding-inline: 4px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--nav-glass);
+  box-shadow: var(--shadow-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   pointer-events: auto;
 }
 

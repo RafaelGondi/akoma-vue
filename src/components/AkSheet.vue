@@ -1,11 +1,12 @@
 <script setup lang="ts">
 /**
- * Mobile bottom sheet — rare elevation on `--bg-elevated`.
- * Prefer over centered modals in mood `app` PWAs.
+ * Bottom sheet on phones, centered dialog from 760px — rare elevation on
+ * `--bg-elevated`.
  */
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { akomaLabels } from '../labels'
 import AkIconButton from './AkIconButton.vue'
+import { closeLayer, isTopLayer, openLayer } from './sheet-layers'
 
 const props = withDefaults(
   defineProps<{
@@ -17,10 +18,12 @@ const props = withDefaults(
     showClose?: boolean
     /** Clicking the backdrop dismisses the sheet */
     dismissible?: boolean
+    role?: 'dialog' | 'alertdialog'
   }>(),
   {
     showClose: true,
     dismissible: true,
+    role: 'dialog',
   },
 )
 
@@ -41,7 +44,9 @@ function onBackdropClick() {
 
 const sheetRef = ref<HTMLDivElement | null>(null)
 let previouslyFocused: HTMLElement | null = null
-let previousBodyOverflow = ''
+const layer = Symbol('ak-sheet')
+/** A sheet opened from another one covers it, backdrop included. */
+const raise = ref(0)
 
 function focusableElements() {
   const nodes = sheetRef.value?.querySelectorAll<HTMLElement>(
@@ -51,8 +56,13 @@ function focusableElements() {
 }
 
 function onKeydown(e: KeyboardEvent) {
+  if (!isTopLayer(layer) || e.defaultPrevented) return
   if (e.key === 'Escape') {
-    if (props.dismissible) close()
+    if (props.dismissible) {
+      // The sheet below must not see the same key press.
+      e.preventDefault()
+      close()
+    }
     return
   }
   if (e.key !== 'Tab') return
@@ -74,14 +84,14 @@ watch(
   async (isOpen) => {
     if (isOpen) {
       previouslyFocused = document.activeElement as HTMLElement | null
-      previousBodyOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
+      raise.value = openLayer(layer) * 20
       document.addEventListener('keydown', onKeydown)
       await nextTick()
-      const first = focusableElements()[0]
+      const first =
+        sheetRef.value?.querySelector<HTMLElement>('[data-autofocus]') ?? focusableElements()[0]
       ;(first ?? sheetRef.value)?.focus()
     } else {
-      document.body.style.overflow = previousBodyOverflow
+      closeLayer(layer)
       document.removeEventListener('keydown', onKeydown)
       previouslyFocused?.focus()
       previouslyFocused = null
@@ -91,7 +101,7 @@ watch(
 
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKeydown)
-  if (props.open) document.body.style.overflow = previousBodyOverflow
+  closeLayer(layer)
 })
 
 let startY = 0
@@ -119,6 +129,7 @@ function onHandleTouchEnd(e: TouchEvent) {
       <div
         v-if="open"
         class="ak-sheet-backdrop"
+        :style="raise ? { zIndex: 40 + raise } : undefined"
         @click="onBackdropClick"
       />
     </Transition>
@@ -128,7 +139,8 @@ function onHandleTouchEnd(e: TouchEvent) {
         v-if="open"
         ref="sheetRef"
         class="ak-sheet"
-        role="dialog"
+        :style="raise ? { zIndex: 50 + raise } : undefined"
+        :role="role"
         aria-modal="true"
         tabindex="-1"
         :aria-label="title || undefined"
@@ -260,6 +272,35 @@ function onHandleTouchEnd(e: TouchEvent) {
 .ak-sheet-slide-enter-from,
 .ak-sheet-slide-leave-to {
   transform: translateX(-50%) translateY(100%);
+}
+
+@media (min-width: 760px) {
+  .ak-sheet {
+    top: 50%;
+    bottom: auto;
+    max-width: 520px;
+    max-height: min(86dvh, 760px);
+    padding-block: var(--space-5) 0;
+    transform: translate(-50%, -50%);
+    border-radius: var(--radius-lg);
+  }
+
+  .ak-sheet__handle-wrap {
+    display: none;
+  }
+
+  .ak-sheet-slide-enter-active,
+  .ak-sheet-slide-leave-active {
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s var(--ease-out-expo);
+  }
+
+  .ak-sheet-slide-enter-from,
+  .ak-sheet-slide-leave-to {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

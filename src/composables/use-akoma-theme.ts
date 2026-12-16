@@ -3,14 +3,11 @@ import { applyAccentPalette, type AccentPalette } from '../accent-palettes'
 
 export type ThemeMode = 'light' | 'dark'
 export type AkomaMood = 'app' | 'site'
-/** Opt-in identity; needs its stylesheet, e.g. `themes/pine.css`. */
-export type AkomaSkin = 'pine'
 
 export type ApplyAkomaThemeOptions = {
   mode: ThemeMode
   mood?: AkomaMood
   accent?: AccentPalette
-  skin?: AkomaSkin
   root?: HTMLElement
   /** Sync `<meta name="theme-color">` from `--bg` (default true) */
   syncThemeColor?: boolean
@@ -19,7 +16,6 @@ export type ApplyAkomaThemeOptions = {
 export type UseAkomaThemeOptions = {
   mood?: AkomaMood
   accent?: AccentPalette
-  skin?: AkomaSkin
   /** localStorage key — pass `null` to disable persistence */
   storageKey?: string | null
   defaultMode?: ThemeMode
@@ -51,7 +47,6 @@ export function applyAkomaTheme(options: ApplyAkomaThemeOptions) {
   root.dataset.theme = options.mode
   if (options.mood) root.dataset.mood = options.mood
   if (options.accent) applyAccentPalette(root, options.accent)
-  if (options.skin) root.dataset.skin = options.skin
 
   if (options.syncThemeColor !== false) {
     requestAnimationFrame(() => syncThemeColorMeta(root))
@@ -65,7 +60,6 @@ export function applyAkomaTheme(options: ApplyAkomaThemeOptions) {
 export function useAkomaTheme(options: UseAkomaThemeOptions = {}) {
   const mood = options.mood ?? 'app'
   const accent = options.accent
-  const skin = options.skin
   const storageKey = options.storageKey === undefined ? 'akoma-theme' : options.storageKey
   const mapKey = storageKey ?? '__ephemeral__'
 
@@ -91,7 +85,7 @@ export function useAkomaTheme(options: UseAkomaThemeOptions = {}) {
           /* ignore */
         }
       }
-      applyAkomaTheme({ mode: val, mood, accent, skin })
+      applyAkomaTheme({ mode: val, mood, accent })
     },
     { immediate: typeof document !== 'undefined' },
   )

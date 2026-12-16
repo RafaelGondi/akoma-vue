@@ -10,13 +10,13 @@ When in doubt, follow these choices instead of improvising.
 
 ## Color
 
-- **Choice:** Mood for shape; `data-accent` for brand color (8 named palettes)
+- **Choice:** Mood for shape; `data-accent` for brand color only. App defaults to `pine`
 - **Why:** Apps should not all look violet; finance can stay evergreen, study apps can use teal
-- **Rejected:** One global accent; hardcoded purple in every App product
+- **Rejected:** One global accent; a third “skin” layer, which fought the accent over the same tokens
 
 ## Surfaces
 
-- **Choice:** Flat layers — border + background step; shadows only where needed (nav, modals)
+- **Choice:** One raised card per group — border + background step; shadows only where needed (nav, modals)
 - **Why:** Asana-like calm; less visual noise in data-heavy screens
 - **Rejected:** Floating cards with heavy blur/shadow stacks
 
@@ -42,19 +42,22 @@ When in doubt, follow these choices instead of improvising.
 
 - **Choice:** Bottom sheet (`AkSheet`) for mobile detail/forms; rare `--shadow-md` on elevated surfaces
 - **Why:** Thumb-reachable; keeps context; matches mood `app` PWAs
-- **Rejected:** Centered desktop modals as the default mobile pattern
+- **Rejected:** Centered modals on phones; full-width bottom sheets on wide screens
+
+- **Choice:** Stacked sheets cover each other; only the top one answers Esc and Tab
+- **Why:** A confirmation often opens from an edit sheet
+
+## Navigation
+
+- **Choice:** `AkAppNav`: bottom bar on phones, side rail from 900px, exposed as navigation (`aria-current`)
+- **Why:** On wide screens a bottom bar covers content and sits far from the eye
+- **Rejected:** One bar for every width; each app building its own rail
 
 ## Page chrome & FAB
 
 - **Choice:** `AkPageHeader` for label/title/meta; `AkFab` pinned via `--fab-bottom`
 - **Why:** One anatomy across apps; primary action never scrolls away
 - **Rejected:** Per-app header CSS forks; FAB inside the scroll container
-
-## Skins
-
-- **Choice:** Product-family identity ships as an opt-in stylesheet (`themes/pine.css` + `data-skin`)
-- **Why:** Four apps had copied the same overrides of internal `.ak-*` classes; defaults must stay stable for everyone else
-- **Rejected:** Changing the App mood for all consumers; one `identity.css` per app; a second design system
 
 ## API
 

@@ -47,7 +47,7 @@ const router = useRouter()
         </div>
         <h3>Relaxed and expressive</h3>
         <p>
-          Softer shapes, tactile surfaces, and a mineral violet accent for
+          Softer shapes, raised cards, and a deep pine accent for
           products that should feel personal and easy to return to.
         </p>
         <div class="docs-expression__demo">

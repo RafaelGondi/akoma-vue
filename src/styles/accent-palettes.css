@@ -18,26 +18,34 @@
  * In dark mode --accent already clears 4.5:1 on its own, so --accent-ink
  * simply aliases it.
  *
+ * --brand, --brand-glow, --brand-mark and --on-brand paint brand surfaces
+ * (hero, account card). They are the same in light and dark.
+ *
  *   <html data-mood="app" data-accent="teal">
  *
  * Without data-accent:
- *   App  → violet
+ *   App  → pine
  *   Site → evergreen
  */
 
 :root,
-[data-mood='app']:not([data-accent]) {
-  --accent-lighter: #c5bee5;
-  --accent-light: #a59ad8;
-  --accent: #8375cc;
-  --accent-dark: #6354bc;
-  --accent-darker: #4d3f9c;
-  --accent-ink: #6f5fc4;
-  --accent-hover: var(--accent-dark);
-  --accent-soft: #ece9f8;
+[data-mood='app']:not([data-accent]),
+[data-accent='pine'] {
+  --accent-lighter: #7da89b;
+  --accent-light: #468473;
+  --accent: #12624d;
+  --accent-dark: #125342;
+  --accent-darker: #134337;
+  --accent-ink: #10533f;
+  --accent-hover: #0c4232;
+  --accent-soft: #dbefda;
   --accent-contrast: #ffffff;
-  --bg-tinted: #f1eefb;
-  --orb-1: rgba(102, 88, 184, 0.13);
+  --bg-tinted: #e2f1df;
+  --orb-1: rgba(18, 98, 77, 0.08);
+  --brand: #123f35;
+  --brand-glow: #246453;
+  --brand-mark: #d6fa83;
+  --on-brand: #fffefa;
 }
 
 [data-mood='site']:not([data-accent]) {
@@ -52,6 +60,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #f4f5f4;
   --orb-1: rgba(46, 104, 79, 0.06);
+  --brand: #153728;
+  --brand-glow: #245b43;
+  --brand-mark: #a1d3bd;
+  --on-brand: #fffefa;
 }
 
 [data-accent='violet'] {
@@ -66,6 +78,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #f1eefb;
   --orb-1: rgba(102, 88, 184, 0.13);
+  --brand: #372d70;
+  --brand-glow: #584aac;
+  --brand-mark: #dbd7ef;
+  --on-brand: #fffefa;
 }
 
 [data-accent='evergreen'] {
@@ -80,6 +96,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #f2f5f3;
   --orb-1: rgba(46, 104, 79, 0.07);
+  --brand: #153728;
+  --brand-glow: #245b43;
+  --brand-mark: #a1d3bd;
+  --on-brand: #fffefa;
 }
 
 /**
@@ -99,6 +119,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #e9f6f2;
   --orb-1: rgba(35, 133, 113, 0.11);
+  --brand: #0e4c40;
+  --brand-glow: #1c7865;
+  --brand-mark: #c2e1d8;
+  --on-brand: #fffefa;
 }
 
 [data-accent='teal'] {
@@ -113,6 +137,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #e8f2f3;
   --orb-1: rgba(58, 125, 133, 0.12);
+  --brand: #1d464b;
+  --brand-glow: #307078;
+  --brand-mark: #b6d6db;
+  --on-brand: #fffefa;
 }
 
 [data-accent='ocean'] {
@@ -127,6 +155,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #e8f0f7;
   --orb-1: rgba(61, 106, 148, 0.11);
+  --brand: #1f3a55;
+  --brand-glow: #325e86;
+  --brand-mark: #bfd0e0;
+  --on-brand: #fffefa;
 }
 
 [data-accent='amber'] {
@@ -141,6 +173,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #f8f2e4;
   --orb-1: rgba(154, 112, 45, 0.1);
+  --brand: #593f16;
+  --brand-glow: #8c6424;
+  --brand-mark: #e4d1b2;
+  --on-brand: #fffefa;
 }
 
 [data-accent='rose'] {
@@ -155,6 +191,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #f9eef1;
   --orb-1: rgba(168, 88, 106, 0.11);
+  --brand: #66303c;
+  --brand-glow: #9c4b5e;
+  --brand-mark: #ead0d5;
+  --on-brand: #fffefa;
 }
 
 [data-accent='clay'] {
@@ -169,6 +209,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #fef1ef;
   --orb-1: rgba(170, 69, 67, 0.11);
+  --brand: #622625;
+  --brand-glow: #993d3c;
+  --brand-mark: #eec3c0;
+  --on-brand: #fffefa;
 }
 
 [data-accent='coral'] {
@@ -183,6 +227,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #fdf1ec;
   --orb-1: rgba(180, 100, 64, 0.11);
+  --brand: #693822;
+  --brand-glow: #a35938;
+  --brand-mark: #eed5ca;
+  --on-brand: #fffefa;
 }
 
 [data-accent='plum'] {
@@ -197,6 +245,10 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #f9f1f9;
   --orb-1: rgba(144, 89, 150, 0.11);
+  --brand: #523156;
+  --brand-glow: #814e86;
+  --brand-mark: #e1cde2;
+  --on-brand: #fffefa;
 }
 
 [data-accent='slate'] {
@@ -211,22 +263,23 @@
   --accent-contrast: #ffffff;
   --bg-tinted: #eef1f5;
   --orb-1: rgba(74, 93, 115, 0.1);
+  --brand: #273441;
+  --brand-glow: #3e5268;
+  --brand-mark: #c3cdd6;
+  --on-brand: #fffefa;
 }
 
 /* Dark — mood defaults */
 [data-theme='dark']:not([data-accent]),
-[data-theme='dark'][data-mood='app']:not([data-accent]) {
-  --accent-lighter: #e6e3fa;
-  --accent-light: #cfc9f5;
-  --accent: #bab1f1;
-  --accent-dark: #a89cea;
-  --accent-darker: #887ad7;
-  --accent-ink: var(--accent);
-  --accent-hover: var(--accent-light);
-  --accent-soft: #39354f;
-  --accent-contrast: #211d38;
-  --bg-tinted: #312e40;
-  --orb-1: rgba(169, 158, 232, 0.11);
+[data-theme='dark'][data-mood='app']:not([data-accent]),
+[data-theme='dark'][data-accent='pine'] {
+  --accent: #c5ee89;
+  --accent-ink: #d6fa83;
+  --accent-hover: var(--accent);
+  --accent-soft: #304d39;
+  --accent-contrast: #123428;
+  --bg-tinted: #234237;
+  --orb-1: rgba(197, 238, 137, 0.05);
 }
 
 [data-theme='dark'][data-mood='site']:not([data-accent]) {
@@ -395,4 +448,18 @@
   --accent-contrast: #171e28;
   --bg-tinted: #2a323c;
   --orb-1: rgba(154, 173, 196, 0.1);
+}
+
+/**
+ * In App, steps on a dark surface grow brighter, so “more” always stands out
+ * more. They derive from --accent: custom properties resolve where they are
+ * declared, so an element that sets its own --accent (a habit or subject
+ * color) adds .ak-accent-scope to get matching steps in either theme.
+ */
+[data-theme='dark']:not([data-mood='site']):not([data-mood='site'] *),
+.ak-accent-scope.ak-accent-scope.ak-accent-scope {
+  --accent-lighter: color-mix(in srgb, var(--accent) 55%, var(--bg-elevated));
+  --accent-light: color-mix(in srgb, var(--accent) 78%, var(--bg-elevated));
+  --accent-dark: color-mix(in srgb, var(--accent) 70%, var(--text));
+  --accent-darker: color-mix(in srgb, var(--accent) 40%, var(--text));
 }

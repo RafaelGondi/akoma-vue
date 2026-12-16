@@ -1,0 +1,110 @@
+/* Shared by AkInput, AkTextarea and AkSelect (scoped in each). */
+
+.ak-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+}
+
+.ak-field__label {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+
+.ak-field__required {
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+.ak-field__control {
+  width: 100%;
+  border-radius: var(--field-radius);
+  background: var(--field-bg);
+  border: 1px solid var(--field-border);
+  color: var(--text);
+  outline: none;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.ak-field__control::placeholder {
+  color: var(--text-tertiary);
+}
+
+/* Native date fields on iOS keep an intrinsic width and centered text. */
+.ak-field__control[type='date'],
+.ak-field__control[type='time'],
+.ak-field__control[type='month'],
+.ak-field__control[type='datetime-local'] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+}
+
+.ak-field__control::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.ak-field__control--sm {
+  min-height: 38px;
+  padding: 8px 13px;
+  font-size: var(--text-md);
+}
+
+.ak-field__control--md {
+  min-height: 44px;
+  padding: 11px 15px;
+  font-size: var(--text-base);
+}
+
+.ak-field__control--lg {
+  min-height: 50px;
+  padding: 13px 17px;
+  font-size: var(--text-lg);
+}
+
+.ak-field__control:hover:not(:disabled):not(:focus) {
+  background: var(--field-bg-hover);
+  border-color: var(--control-border);
+}
+
+.ak-field__control:focus {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.ak-field--error .ak-field__control {
+  border-color: var(--danger);
+  background: var(--bg-elevated);
+}
+
+.ak-field--error .ak-field__control:focus {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 14%, transparent);
+}
+
+.ak-field--disabled {
+  opacity: 0.6;
+}
+
+.ak-field__hint {
+  padding-left: 1px;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.ak-field--error .ak-field__hint {
+  color: var(--danger);
+}
+
+/* iOS Safari zooms the viewport on focus of any field under 16px */
+@media (max-width: 640px) {
+  .ak-field__control {
+    font-size: 16px;
+  }
+}

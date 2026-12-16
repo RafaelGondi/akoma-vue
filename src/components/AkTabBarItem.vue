@@ -10,6 +10,8 @@ const props = withDefaults(
     label: string
     icon?: CuidaIconName
     disabled?: boolean
+    /** Shows a dot on the icon; the text describes it to screen readers */
+    notice?: string
   }>(),
   {
     disabled: false,
@@ -50,9 +52,10 @@ function select() {
     type="button"
     class="ak-tab-bar__item"
     :class="{ 'ak-tab-bar__item--active': active }"
-    role="tab"
-    :aria-selected="active"
-    :aria-label="label"
+    :role="ctx.navigation.value ? undefined : 'tab'"
+    :aria-selected="ctx.navigation.value ? undefined : active"
+    :aria-current="ctx.navigation.value && active ? 'page' : undefined"
+    :aria-label="notice ? `${label}, ${notice}` : label"
     :disabled="disabled"
     @click="select"
   >
@@ -60,6 +63,7 @@ function select() {
       <slot name="icon">
         <AkIcon v-if="icon" :name="icon" :size="20" />
       </slot>
+      <span v-if="notice" class="ak-tab-bar__notice" />
     </span>
     <span class="ak-tab-bar__label">{{ label }}</span>
   </button>
@@ -70,13 +74,14 @@ function select() {
   position: relative;
   z-index: 1;
   display: flex;
-  flex: 1;
+  /* Longer labels take the room that short ones leave. */
+  flex: 1 1 auto;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 5px;
   min-width: 0;
-  padding: 8px 4px 7px;
+  padding: 8px 2px 7px;
   border: 0;
   background: transparent;
   color: var(--text-secondary);
@@ -114,12 +119,30 @@ function select() {
   box-shadow: inset var(--focus-ring);
 }
 
+/* The icon slot dims when inactive; the dot must not. */
+.ak-tab-bar__icon:has(.ak-tab-bar__notice) {
+  opacity: 1;
+}
+
+.ak-tab-bar__notice {
+  position: absolute;
+  top: 2px;
+  left: calc(50% + 8px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg-elevated);
+}
+
 /* Capsule slot — indicator snaps to this box (GitHub-style). */
 .ak-tab-bar__icon {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 56px;
+  max-width: 100%;
   height: 28px;
   line-height: 0;
   opacity: 0.72;
@@ -135,16 +158,13 @@ function select() {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  opacity: 0.72;
   transition:
     color var(--transition),
-    font-weight 280ms var(--ease-smooth),
-    opacity 280ms var(--ease-smooth);
+    font-weight 280ms var(--ease-smooth);
 }
 
 .ak-tab-bar__item--active .ak-tab-bar__label {
   font-weight: 700;
-  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

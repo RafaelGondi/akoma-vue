@@ -1,6 +1,6 @@
 # Accent palettes
 
-Mood (App / Site) controls shape and surfaces. **Accent** controls brand color independently — so apps are not locked to violet or green.
+Mood (App / Site) controls shape and surfaces. **Accent** controls brand color independently — it never changes shape, spacing or neutrals.
 
 ## Usage
 
@@ -30,6 +30,10 @@ Every palette exposes five chromatic steps:
 | `--accent-dark` | Darker step — hover / pressed depth |
 | `--accent-darker` | Darkest step — strong emphasis |
 
+In App, dark steps derive from `--accent` and grow brighter toward `--accent-darker`, so “more” always stands out more. Site keeps its tuned steps.
+
+`--brand`, `--brand-glow`, `--brand-mark` and `--on-brand` paint brand surfaces and are the same in light and dark.
+
 `--accent-hover` aliases `--accent-dark` in light mode and `--accent-light` in dark mode. `--accent-soft` remains the tinted wash for backgrounds (not a chromatic shade).
 
 ```css
@@ -51,13 +55,14 @@ Classes: `.ak-completion-shade--none` … `--darker`.
 
 | Mood | Default accent |
 |------|----------------|
-| App | Violet |
+| App | Pine |
 | Site | Evergreen |
 
 ## Available palettes
 
 | ID | Character | Good for |
 |----|-----------|----------|
+| `pine` | Deep pine with lime | The family's personal apps |
 | `violet` | Mineral purple | Personal apps, creative tools |
 | `evergreen` | Confident green | Finance, operations, B2B |
 | `teal` | Calm mineral teal | Productivity, wellness, study apps |

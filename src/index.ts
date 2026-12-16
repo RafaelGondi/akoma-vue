@@ -24,6 +24,10 @@ export {
   completionShadeColor,
 } from './utils/completion-shade'
 export type { CompletionShade } from './utils/completion-shade'
+export { useToast } from './composables/use-toast'
+export type { ToastItem, ToastOptions, ToastTone } from './composables/use-toast'
+export { useConfirm } from './composables/use-confirm'
+export type { ConfirmOptions } from './composables/use-confirm'
 export {
   useAkomaTheme,
   applyAkomaTheme,
@@ -32,7 +36,6 @@ export {
 export type {
   ThemeMode,
   AkomaMood,
-  AkomaSkin,
   ApplyAkomaThemeOptions,
   UseAkomaThemeOptions,
 } from './composables/use-akoma-theme'
