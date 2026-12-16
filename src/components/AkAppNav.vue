@@ -62,7 +62,6 @@ defineSlots<{
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   .ak-app-root:has(> .ak-app-nav) {
     --nav-height: 24px;
-    --fab-bottom: calc(var(--safe-bottom) + var(--space-6));
   }
 
   .ak-app-root:has(> .ak-app-nav) > .ak-app-main {

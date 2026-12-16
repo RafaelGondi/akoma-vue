@@ -4,7 +4,7 @@ When in doubt, follow these choices instead of improvising.
 
 ## Typography
 
-- **Choice:** DM Sans primary; Lora optional for editorial (`--font-editorial`)
+- **Choice:** DM Sans everywhere
 - **Why:** Humanist sans, readable, quietly expressive
 - **Rejected:** Display serifs everywhere; cold geometric sans
 
@@ -53,11 +53,11 @@ When in doubt, follow these choices instead of improvising.
 - **Why:** On a desktop a bottom bar covers content and sits far from the eye; on a tablet the thumbs are at the bottom
 - **Rejected:** One bar for every width; each app building its own rail
 
-## Page chrome & FAB
+## Page chrome
 
-- **Choice:** `AkPageHeader` for label/title/meta; `AkFab` pinned via `--fab-bottom`
-- **Why:** One anatomy across apps; primary action never scrolls away
-- **Rejected:** Per-app header CSS forks; FAB inside the scroll container
+- **Choice:** `AkPageHeader` for label/title/meta
+- **Why:** One anatomy across apps
+- **Rejected:** Per-app header CSS forks
 
 ## API
 

@@ -160,23 +160,6 @@ select:focus-visible {
   letter-spacing: var(--title-tracking);
 }
 
-.akoma-page {
-  padding:
-    calc(var(--page-pad-top) + var(--safe-top))
-    var(--page-pad-x)
-    var(--page-pad-bottom);
-}
-
-.akoma-shell {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  width: 100%;
-  max-width: var(--shell-max);
-  margin: 0 auto;
-  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 12px);
-}
-
 /**
  * Locked phone shell for mood `app` PWAs:
  * pin to the visual viewport (not unstable `100dvh`), single scroll child,
@@ -236,17 +219,6 @@ select:focus-visible {
 /* Narrower than the page: its own background would show as a box. */
 .ak-page-header.ak-page-header.ak-content {
   background: none;
-}
-
-/** Extra bottom padding when a FAB sits above the tab bar */
-.ak-page-body--with-fab {
-  padding-bottom: calc(
-    var(--nav-height)
-    + var(--safe-bottom)
-    + var(--space-3)
-    + var(--fab-height)
-    + var(--space-5)
-  );
 }
 
 .numeric {

@@ -28,6 +28,6 @@ import { AkAmbientBg, AkCard } from '@akoma'
       </AkCard>
     </div>
     <pre class="docs-code">&lt;AkAmbientBg /&gt;
-&lt;main class="akoma-shell"&gt;…&lt;/main&gt;</pre>
+&lt;main class="ak-app-root"&gt;…&lt;/main&gt;</pre>
   </section>
 </template>

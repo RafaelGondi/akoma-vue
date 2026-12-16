@@ -12,7 +12,7 @@ Built with **Vue 3 Composition API + TypeScript**. Styles use CSS variables (no 
 | **App** (default) | Tactile, optimistic, relaxed | Products and apps | — |
 | **Site** | Composed, precise, trustworthy | Finance, B2B and institutional sites | `<html data-mood="site">` |
 
-Both moods share DM Sans, an optional Lora editorial accent, components, spacing,
+Both moods share DM Sans, components, spacing,
 and accessible interaction states. Their palettes, radii, and surface treatment
 adapt to context. Dark mode works in both via `data-theme="dark"`.
 
@@ -46,7 +46,7 @@ createApp(App).use(Akoma).mount('#app')
 
 ### Fonts
 
-`style.css` does not load DM Sans / Lora — a third-party `@import` inside a
+`style.css` does not load DM Sans — a third-party `@import` inside a
 published package is render-blocking and can't be self-hosted. Pick one:
 
 ```ts
@@ -56,7 +56,7 @@ import '@rafael_dias/akoma/fonts.css'
 
 ```bash
 # Or self-host (recommended for production)
-npm install @fontsource/dm-sans @fontsource/lora
+npm install @fontsource/dm-sans
 ```
 
 Or import components à la carte:
@@ -149,23 +149,20 @@ const { mode, setMode, toggleMode } = useAkomaTheme({
 | `AkCard` | Flat surface with slots |
 | `AkList` / `AkListRow` | Grouped flat rows |
 | `AkSectionHeader` | Section titles |
-| `AkProgress` | Progress bars |
-| `AkDivider` | Section separators |
 | `AkSwitch` | Toggle settings |
 | `AkTabBar` / `AkTabBarItem` | Bottom navigation (Cuida icons) |
 | `AkSheet` | Bottom sheet; centered dialog from 760px |
 | `AkPageHeader` | Page chrome — label / title / meta / actions |
-| `AkFab` | Floating primary action above the tab bar |
 | `AkInput` | Labeled text, number or date field |
 | `AkSelect` | Labeled native select |
 | `AkSearchField` | Search with clear button |
 | `AkSegmented` | Switch between 2–4 views |
-| `AkAppNav` | App navigation: bottom bar, side rail from 900px |
+| `AkAppNav` | App navigation: bottom bar; side rail on desktop |
 | `AkAccountCard` | Account summary for Settings |
 | `AkToastHost` + `useToast` | Feedback with optional undo or retry |
 | `AkConfirmHost` + `useConfirm` | Promise-based confirmation |
 | `AkTextarea` | Multi-line field |
-| `AkEmptyState` | Empty list placeholder |
+| `AkEmptyState` | Illustrated empty state with scenes |
 | `AkShimmer` | Loading skeleton |
 | `AkAmbientBg` | Soft background orbs |
 

@@ -8,14 +8,13 @@
  */
 
 /* Fonts are not bundled here — see ../fonts.css (Google Fonts CDN, opt-in)
- * or self-host with @fontsource/dm-sans + @fontsource/lora. Either way,
- * load DM Sans (+ Lora if using --font-editorial) before this file paints. */
+ * or self-host with @fontsource/dm-sans. Either way,
+ * load DM Sans before this file paints. */
 
 :root {
   /* Shared family DNA */
   --font-display: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-editorial: 'Lora', Georgia, serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 
   /* Type scale — hierarchy from rhythm, not one-off pixel values */
@@ -46,8 +45,6 @@
   --nav-height: 68px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
-  --fab-height: 3.25rem;
-  --fab-bottom: calc(var(--safe-bottom) + var(--nav-height) + var(--space-3));
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -76,7 +73,6 @@
   --text: #132f29;
   --text-secondary: #445f55;
   --text-tertiary: #576c62;
-  --text-inverse: #fffefa;
 
   --border: #d9e1d5;
   --border-strong: rgba(19, 47, 41, 0.18);
@@ -112,7 +108,6 @@
 
   --card-bg: var(--bg-elevated);
   --card-border: var(--border);
-  --card-shadow: none;
   --field-bg: var(--bg-soft);
   --field-bg-hover: var(--bg-muted);
   --field-border: transparent;
@@ -123,7 +118,6 @@
   --focus-ring:
     0 0 0 2px var(--accent-ink),
     0 0 0 5px color-mix(in srgb, var(--accent-ink) 18%, transparent);
-  --button-shadow: none;
 
   /* Component anatomy that differs between moods */
   --header-border: 0px;
@@ -173,7 +167,6 @@
   --text: #213129;
   --text-secondary: #5b6a62;
   --text-tertiary: #67736b;
-  --text-inverse: #ffffff;
 
   --border: rgba(33, 49, 41, 0.11);
   --border-strong: rgba(33, 49, 41, 0.2);
@@ -209,7 +202,6 @@
 
   --card-bg: var(--bg);
   --card-border: var(--border-strong);
-  --card-shadow: none;
   --field-bg: var(--bg-elevated);
   --field-bg-hover: var(--bg-elevated);
   --field-border: var(--border-strong);
@@ -219,7 +211,6 @@
   --focus-ring:
     0 0 0 2px var(--accent-ink),
     0 0 0 5px color-mix(in srgb, var(--accent-ink) 16%, transparent);
-  --button-shadow: none;
 
   --nav-glass: rgba(255, 255, 255, 0.92);
   --fill-strong: #213129;
@@ -266,7 +257,6 @@
   --text: #f3f7ee;
   --text-secondary: #c3d7cc;
   --text-tertiary: #a4beb0;
-  --text-inverse: #0e1c19;
 
   --border: #324b41;
   --border-strong: rgba(255, 255, 255, 0.16);
@@ -291,13 +281,11 @@
   --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.42);
   --shadow-nav: 0 6px 24px rgba(0, 0, 0, 0.25);
   --card-border: var(--border);
-  --card-shadow: none;
   --field-border: rgba(255, 255, 255, 0.1);
   --control-border: rgba(255, 255, 255, 0.16);
   --focus-ring:
     0 0 0 2px var(--accent-ink),
     0 0 0 5px color-mix(in srgb, var(--accent-ink) 20%, transparent);
-  --button-shadow: none;
 
   --nav-glass: rgba(22, 40, 35, 0.96);
   --fill-strong: #f3f7ee;
@@ -322,7 +310,6 @@
   --text: #f0f3f0;
   --text-secondary: #abb7b0;
   --text-tertiary: #77867d;
-  --text-inverse: #17201b;
 
   --border: rgba(255, 255, 255, 0.07);
   --border-strong: rgba(255, 255, 255, 0.14);
@@ -347,13 +334,11 @@
   --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.4);
   --shadow-nav: 0 -1px 0 var(--border);
   --card-border: rgba(255, 255, 255, 0.1);
-  --card-shadow: none;
   --field-border: rgba(255, 255, 255, 0.13);
   --control-border: rgba(255, 255, 255, 0.14);
   --focus-ring:
     0 0 0 2px var(--accent-ink),
     0 0 0 5px color-mix(in srgb, var(--accent-ink) 18%, transparent);
-  --button-shadow: none;
 
   --nav-glass: rgba(35, 45, 40, 0.92);
   --fill-strong: #f0f3f0;

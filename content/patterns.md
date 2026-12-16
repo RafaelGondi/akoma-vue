@@ -5,14 +5,13 @@ Conventions for mobile-first PWAs built on Akoma. Extracted from real product us
 
 Accent-agnostic: every rule below works with `pine`, `violet`, `teal`, `evergreen`, `slate`, etc.
 
-## Page tone vs editorial type
+## Page tone
 
 **Page tone** is a *visual register*: hierarchy comes from typography and spacing,
 not colored boxes, heavy shadows, or widget grids. Calm, readable, breathing room —
 closer to a magazine page than a dashboard.
 
-**Editorial type** is the optional Lora face (`--font-editorial`). Do not confuse the two.
-Most operational UI uses `--font-display` / DM Sans via `.page-title`.
+Titles use `--font-display` (DM Sans) via `.page-title`.
 
 | | Page tone (mood `app`) | Dashboard / admin | Card-heavy (Material) |
 |---|------------------------|-------------------|------------------------|
@@ -94,7 +93,6 @@ Use the shipped shell classes:
 </div>
 ```
 
-`.akoma-shell` remains a lighter content wrapper (max-width + nav padding) for simpler pages.
 Do not invent a parallel shell that forgets the scroll/`dvh` contract.
 
 ## System accent vs category color
@@ -178,19 +176,6 @@ Confirm irreversible actions with `useConfirm`, never `window.confirm`.
 | Turn on or off | `AkSwitch` |
 | Find by text | `AkSearchField` |
 
-## Floating primary (`AkFab`)
-
-Pin the primary action above the tab bar — never inside the scroll container.
-
-```vue
-<div class="app-scroll ak-page-body--with-fab">…</div>
-<AkFab>
-  <AkButton>New</AkButton>
-</AkFab>
-```
-
-Tokens: `--fab-height`, `--fab-bottom`.
-
 ## Theme (`useAkomaTheme`)
 
 ```ts
@@ -238,7 +223,6 @@ Shadows are exceptional:
 | Centered modal for edit flows on mobile | Awkward for thumbs — use `AkSheet` |
 | FAB inside the scroll container | Scrolls away — pin above the tab bar |
 | Window scroll + `position: fixed` tab bar | Content under nav / bounce bugs |
-| Put Lora on every heading as “editorial” | That’s editorial *type*, not page tone |
 | Hardcode another app’s `theme-color` hex | Status bar drifts from `--bg` |
 
 ## Glossary
@@ -246,7 +230,6 @@ Shadows are exceptional:
 | Term | Meaning |
 |------|---------|
 | **Page tone** | Typography-led layout register for mood `app` |
-| **Editorial type** | Optional Lora (`--font-editorial`) |
 | **Page chrome** | Label + title + meta + actions |
 | **App shell** | `dvh` viewport, internal scroll, tab bar, safe areas |
 | **System accent** | Product `data-accent` / `--accent-*` |

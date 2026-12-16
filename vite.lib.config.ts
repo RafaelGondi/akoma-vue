@@ -22,6 +22,8 @@ export default defineConfig({
       '@sysvale/cuida-icons': cuidaIconsEntry,
     },
   },
+  // The docs favicon does not belong in the package.
+  publicDir: false,
   build: {
     lib: {
       entry: fileURLToPath(new URL('./src/index.ts', import.meta.url)),

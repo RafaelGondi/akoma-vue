@@ -5,7 +5,6 @@ import {
   AkIconButton,
   AkList,
   AkListRow,
-  AkProgress,
   AkSectionHeader,
 } from '@akoma'
 </script>
@@ -37,7 +36,7 @@ import {
           </template>
           Português
           <template #subtitle>
-            <AkProgress :value="72" size="sm" />
+            12 lessons left
           </template>
           <template #trailing>
             <AkIconButton label="Remove subject" icon="minus-outline" variant="ghost" size="sm" />
@@ -52,7 +51,7 @@ import {
           </template>
           Química
           <template #subtitle>
-            <AkProgress :value="28" size="sm" color="var(--cat-4)" />
+            3 lessons left
           </template>
           <template #trailing>
             <AkIconButton label="Remove subject" icon="minus-outline" variant="ghost" size="sm" />

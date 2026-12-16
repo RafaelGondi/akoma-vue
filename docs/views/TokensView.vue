@@ -182,7 +182,6 @@ const completionSteps: Array<{ name: string; shade: CompletionShade }> = [
       </p>
       <p style="font-family: var(--font-body); font-size: 16px; color: var(--text-secondary)">
         The same family carries headings, interface copy, and tabular financial data.
-        Lora is available through <code>--font-editorial</code> for rare editorial moments.
       </p>
       <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px">
         <div

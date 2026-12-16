@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AkChip, AkIconButton, AkPageHeader, AkProgress } from '@akoma'
+import { AkChip, AkIconButton, AkPageHeader } from '@akoma'
 </script>
 
 <template>
@@ -33,12 +33,6 @@ import { AkChip, AkIconButton, AkPageHeader, AkProgress } from '@akoma'
             size="sm"
           />
         </template>
-        <AkProgress
-          :value="3"
-          :max="5"
-          label="3 of 5 done"
-          show-value
-        />
         <div class="docs-chip-row">
           <AkChip active>All</AkChip>
           <AkChip>Morning</AkChip>
@@ -64,7 +58,7 @@ import { AkChip, AkIconButton, AkPageHeader, AkProgress } from '@akoma'
     <h2 class="docs-section__title">Usage</h2>
     <pre class="docs-code"><code>&lt;AkPageHeader label="Your routine" title="Today" meta="Monday" size="md"&gt;
   &lt;template #actions&gt;…&lt;/template&gt;
-  &lt;!-- optional body: progress, chips --&gt;
+  &lt;!-- optional body: chips, filters --&gt;
 &lt;/AkPageHeader&gt;</code></pre>
   </section>
 </template>

@@ -11,7 +11,7 @@ const active = ref('home')
     <h1 class="page-title">TabBar</h1>
     <p class="docs-lead">
       Full-width bottom navigation with a GitHub-style capsule highlight behind the icon,
-      clear gap to the label, and press feedback. Pair with <code>.akoma-shell</code> so content clears the nav.
+      clear gap to the label, and press feedback. Place it inside <code>.ak-app-root</code> so content clears the nav.
     </p>
   </header>
 

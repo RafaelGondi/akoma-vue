@@ -11,7 +11,6 @@ import {
   AkList,
   AkListRow,
   AkPageHeader,
-  AkProgress,
   AkSectionHeader,
   AkSheet,
   AkSwitch,
@@ -89,7 +88,7 @@ onUnmounted(() => observer.disconnect())
                   </template>
                   Read 20 pages
                   <template #subtitle>
-                    <AkProgress :value="60" size="sm" />
+                    12 of 20 pages
                   </template>
                 </AkListRow>
                 <AkListRow>
