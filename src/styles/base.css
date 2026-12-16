@@ -112,6 +112,24 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
+/**
+ * Small controls keep their size but answer to a ~44px touch area.
+ * Zero specificity: a product that positions one of them still wins.
+ */
+:where(.ak-button--sm, .ak-chip, .ak-icon-button) {
+  position: relative;
+}
+
+:where(.ak-button--sm, .ak-chip, .ak-icon-button)::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0;
+}
+
+:where(.ak-icon-button)::after {
+  inset: -6px -2px;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -213,6 +231,11 @@ select:focus-visible {
 
 .ak-content--wide {
   --content-max: 1120px;
+}
+
+/* Narrower than the page: its own background would show as a box. */
+.ak-page-header.ak-page-header.ak-content {
+  background: none;
 }
 
 /** Extra bottom padding when a FAB sits above the tab bar */
