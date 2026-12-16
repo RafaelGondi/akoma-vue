@@ -77,7 +77,7 @@ if (await confirm({
   },
   'app-nav': {
     title: 'AppNav',
-    lead: 'Bottom bar on phones, side rail from 900px. A direct child of `.ak-app-root`.',
+    lead: 'Bottom bar on phones and tablets, side rail from 900px with a mouse or trackpad. A direct child of `.ak-app-root`.',
     code: `<div class="ak-app-root">
   <main class="ak-app-main">
     <div class="ak-app-page"><div class="ak-app-scroll">

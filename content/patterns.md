@@ -59,7 +59,8 @@ Section-level chrome uses `AkSectionHeader`, not a second `.page-label`.
 | Page header | 26px title, no border; at most one main action on the right |
 | Section title | 18px bold, sentence case |
 | List and card | Raised on `--bg-elevated`, 1px border, 20px radius |
-| Tab bar | Floating capsule; side rail from 900px with `AkAppNav` |
+| Tab bar | Floating capsule; side rail from 900px with a mouse or trackpad (`AkAppNav`) |
+| Select and search | Raised on `--bg-elevated`, 1px border, so they stand out from the page |
 | Sheet | Bottom sheet; centered dialog from 760px |
 | Side padding | 16px; 24px from 760px |
 
@@ -220,7 +221,7 @@ Shadows are exceptional:
 7. Intensity / heatmaps use the five accent shades
 8. Overlays use `AkSheet`
 9. Toast above the tab bar (not native alerts for routine feedback)
-10. `AkAppNav` with Cuida icons (side rail from 900px)
+10. `AkAppNav` with Cuida icons (side rail on desktop)
 11. `theme-color` follows light/dark (ideally derived from `--bg`)
 12. Tokens for color/space — no brand hex in UI CSS
 13. Motion with purpose + `prefers-reduced-motion`

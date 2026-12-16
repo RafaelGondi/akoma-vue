@@ -49,7 +49,7 @@ const selected = computed({
       <select
         v-model="selected"
         class="ak-field__control ak-select__control"
-        :class="`ak-field__control--${size}`"
+        :class="[`ak-field__control--${size}`, { 'ak-select__control--toolbar': hideLabel }]"
         :disabled="disabled"
         :required="required"
         :name="name"
@@ -90,6 +90,21 @@ const selected = computed({
   padding-right: 38px;
   text-overflow: ellipsis;
   cursor: pointer;
+}
+
+.ak-select__control:not(:focus, [aria-invalid]),
+.ak-select__control:not(:focus, [aria-invalid]):hover:not(:disabled) {
+  border-color: var(--picker-border);
+  background: var(--picker-bg);
+}
+
+.ak-select__control:not(:focus, [aria-invalid]):hover:not(:disabled) {
+  border-color: var(--control-border);
+}
+
+.ak-select__control--toolbar {
+  color: var(--accent-ink);
+  font-weight: 600;
 }
 
 .ak-select__control option {

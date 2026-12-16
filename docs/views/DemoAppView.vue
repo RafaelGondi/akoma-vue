@@ -180,7 +180,7 @@ onUnmounted(() => {
                     </template>
                   </AkListRow>
                 </AkList>
-                <AkEmptyState v-else title="Nada por aqui" description="Todos os hábitos foram arquivados." />
+                <AkEmptyState v-else scene="archive" title="Nada por aqui" description="Todos os hábitos foram arquivados." />
               </section>
             </template>
 
@@ -204,7 +204,7 @@ onUnmounted(() => {
                   {{ item }}
                 </AkListRow>
               </AkList>
-              <AkEmptyState v-else title="Nenhum resultado" :description="`Nada encontrado para “${query}”.`">
+              <AkEmptyState v-else scene="search" title="Nenhum resultado" :description="`Nada encontrado para “${query}”.`">
                 <template #action>
                   <AkButton variant="secondary" @click="query = ''">
                     Limpar busca

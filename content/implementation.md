@@ -12,7 +12,7 @@ Use when migrating an app to Akoma or briefing an agent.
 8. Use `.ak-app-root` / `.ak-app-main` / `.ak-app-scroll` for the locked phone shell
 9. Prefer Cuida icons via `AkIcon` / `AkIconButton icon=` (peer `@sysvale/cuida-icons`)
 10. Replace loose hex/radius/shadow with tokens (`--bg`, `--accent`, `--space-*`, etc.)
-11. Use `AkEmptyState` and `AkShimmer` instead of one-off empty/loading UI
+11. Use `AkEmptyState` (pick the `scene` that matches the content; `compact` inside panels and charts) and `AkShimmer` instead of one-off empty/loading UI
 12. Use `.numeric` for financial figures (tabular nums)
 13. Map domain colors to `--cat-1` … `--cat-6` in app `:root` if needed
 14. Do **not** refactor stores, routes, or API during UI-only work

@@ -116,6 +116,9 @@
   --field-bg: var(--bg-soft);
   --field-bg-hover: var(--bg-muted);
   --field-border: transparent;
+  /* Select and search sit on the page: raised, like a card. */
+  --picker-bg: var(--bg-elevated);
+  --picker-border: var(--border);
   --control-border: var(--border-strong);
   --focus-ring:
     0 0 0 2px var(--accent-ink),
@@ -210,6 +213,8 @@
   --field-bg: var(--bg-elevated);
   --field-bg-hover: var(--bg-elevated);
   --field-border: var(--border-strong);
+  --picker-bg: var(--field-bg);
+  --picker-border: var(--field-border);
   --control-border: var(--border-strong);
   --focus-ring:
     0 0 0 2px var(--accent-ink),

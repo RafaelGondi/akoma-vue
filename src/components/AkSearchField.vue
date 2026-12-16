@@ -86,9 +86,9 @@ defineExpose({ focus: () => inputRef.value?.focus() })
   width: 100%;
   min-height: 46px;
   padding: 10px 46px 10px 42px;
-  border: 1px solid var(--field-border);
+  border: 1px solid var(--picker-border);
   border-radius: var(--field-radius);
-  background: var(--field-bg);
+  background: var(--picker-bg);
   font-size: 16px;
   outline: none;
   -webkit-appearance: none;

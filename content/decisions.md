@@ -49,8 +49,8 @@ When in doubt, follow these choices instead of improvising.
 
 ## Navigation
 
-- **Choice:** `AkAppNav`: bottom bar on phones, side rail from 900px, exposed as navigation (`aria-current`)
-- **Why:** On wide screens a bottom bar covers content and sits far from the eye
+- **Choice:** `AkAppNav`: bottom bar on phones and tablets, side rail from 900px with a mouse or trackpad, exposed as navigation (`aria-current`)
+- **Why:** On a desktop a bottom bar covers content and sits far from the eye; on a tablet the thumbs are at the bottom
 - **Rejected:** One bar for every width; each app building its own rail
 
 ## Page chrome & FAB
