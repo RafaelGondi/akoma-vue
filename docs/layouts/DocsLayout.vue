@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { version } from '../../package.json'
 import { onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { accentPaletteIds, accentPalettes, type AccentPalette } from '@akoma'
@@ -80,7 +81,7 @@ watch(
     <aside class="docs-sidebar" :class="{ 'is-open': sidebarOpen }">
       <div class="docs-brand">
         <span class="docs-brand__name">Akoma</span>
-        <span class="docs-brand__tag">v0.6</span>
+        <span class="docs-brand__tag">v{{ version }}</span>
       </div>
 
       <nav>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /** App pieces that work together, documented on one page per group. */
-import { computed, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import {
   AkAccountCard,
@@ -9,6 +9,10 @@ import {
   AkConfirmHost,
   AkDateNav,
   AkDivider,
+  AkHero,
+  AkList,
+  AkListRow,
+  AkMenuSheet,
   AkProgress,
   AkSearchField,
   AkSegmented,
@@ -16,6 +20,7 @@ import {
   AkToastHost,
   AkWeekStrip,
   useConfirm,
+  usePwaUpdate,
   useToast,
 } from '@akoma'
 
@@ -29,6 +34,8 @@ const size = ref<number | null>(null)
 const query = ref('walk')
 const signedIn = ref(true)
 const answer = ref('')
+const menuOpen = ref(false)
+const pwa = reactive(usePwaUpdate({ enabled: false }))
 
 const isoDay = (offset: number) => {
   const date = new Date()
@@ -149,6 +156,46 @@ if (await confirm({
   label="Choose a day"
   :days="[{ date: '2026-12-15', text: '1:20' }, { date: '2026-12-16', name: 'Today' }]"
 />`,
+  },
+  'hero': {
+    title: 'Hero',
+    lead: 'The day in one card: what is left, one action and the artwork of the app. One per screen, at the top.',
+    code: `<AkHero
+  tone="soft"
+  label="Today's review"
+  title="36 cards to review"
+  meta="About 9 min · 6 decks"
+>
+  <template #art><img src="/trail.svg" alt=""></template>
+  <template #action><AkButton @click="start">Start review</AkButton></template>
+</AkHero>`,
+  },
+  'menu-sheet': {
+    title: 'MenuSheet',
+    lead: 'Actions for one item, opened from its “more” button. It closes before the choice is reported.',
+    code: `<AkMenuSheet
+  v-model:open="open"
+  title="Everyday English"
+  :items="[
+    { value: 'edit', label: 'Edit deck', icon: 'edit-outline' },
+    { value: 'remove', label: 'Delete deck', icon: 'trash-outline', danger: true },
+  ]"
+  @select="run"
+/>`,
+  },
+  'pwa-update': {
+    title: 'PwaUpdate',
+    lead: 'Finds and applies new versions. Only the tab that asked reloads, so an update never interrupts a session in another tab.',
+    code: `// vite-plugin-pwa: registerType: 'prompt'
+const pwa = reactive(usePwaUpdate({ enabled: import.meta.env.PROD }))
+
+// Navigation: a dot on Settings
+{ value: 'settings', label: 'Settings', notice: pwa.available ? 'Update available' : undefined }
+
+<AkListRow interactive :disabled="!pwa.supported || pwa.busy" @click="pwa.update()">
+  {{ pwa.label }}
+  <template #subtitle><span role="status">{{ pwa.status }}</span></template>
+</AkListRow>`,
   },
   'progress': {
     title: 'Progress',
@@ -272,6 +319,33 @@ function failSync() {
           @next="step++"
         />
         <AkWeekStrip v-else-if="topic === 'week-strip'" v-model="day" label="Choose a day" :days="week" />
+        <template v-else-if="topic === 'hero'">
+          <AkHero tone="soft" label="Today's review" title="36 cards to review" meta="About 9 min · 6 decks">
+            <template #action><AkButton>Start review</AkButton></template>
+          </AkHero>
+          <AkHero label="2 of 5 goals" title="3 habits left">
+            <AkProgress segmented on-brand :value="2" :max="5" />
+          </AkHero>
+        </template>
+        <template v-else-if="topic === 'menu-sheet'">
+          <AkButton variant="secondary" @click="menuOpen = true">Deck options</AkButton>
+          <p role="status">{{ answer }}</p>
+          <AkMenuSheet
+            v-model:open="menuOpen"
+            title="Everyday English"
+            :items="[
+              { value: 'Edit', label: 'Edit deck', icon: 'edit-outline' },
+              { value: 'Delete', label: 'Delete deck', icon: 'trash-outline', danger: true },
+            ]"
+            @select="answer = $event"
+          />
+        </template>
+        <AkList v-else-if="topic === 'pwa-update'">
+          <AkListRow interactive :disabled="!pwa.supported || pwa.busy" @click="pwa.update()">
+            {{ pwa.label }}
+            <template #subtitle>{{ pwa.status }}</template>
+          </AkListRow>
+        </AkList>
         <template v-else-if="topic === 'progress'">
           <AkProgress :value="60" label="Course progress" />
           <AkProgress :value="60" size="sm" color="var(--cat-3)" label="Category progress" />

@@ -76,7 +76,7 @@ Contract for phone-like PWAs:
 1. Root pins with `position: fixed; inset: 0` and document `overflow: hidden` (mood `app`)
 2. Exactly **one** scroll container (not the window)
 3. Bottom padding ≥ `--nav-height` + `--safe-bottom` (plus FAB offset if needed)
-4. Cap width with `--shell-max` (480px) and center
+4. Cap width with `--shell-max` (480px) and center; with `AkAppNav`, the app fills the screen from 600px
 5. Pair with `AkTabBar` and `AkAmbientBg` (`contained`)
 
 Use the shipped shell classes:
@@ -164,7 +164,24 @@ Confirm irreversible actions with `useConfirm`, never `window.confirm`.
 | Irreversible (delete with history, replace data) | `useConfirm()`: title = action, message = consequence, button = verb |
 | Invalid field | `error` on the field |
 | Failed operation | Toast with a retry action and a `key`, so repeats don't stack |
-| New app version | `notice` on the Settings item of `AkAppNav`; no banner over content |
+| Options of one item | `AkMenuSheet`, from a “more” button |
+| New app version | `usePwaUpdate`: a row in Settings, and `notice` on the Settings item of `AkAppNav`; no banner over content |
+
+## Interaction
+
+Patterns proven in StudyCards. They stay in each app until a second one needs the code.
+
+- **Show the outcome before the tap.** When a choice schedules something, the button says what
+  happens: “Good · 2 d”.
+- **Guard replaced buttons.** When an action takes the place of another, ignore pointer taps on it
+  for 300 ms, so that a double tap doesn't answer twice. Keyboard is not affected.
+- **Move, don't jump.** Content pushed by a reveal slides to its new place (about 240 ms).
+- **Feedback is brief.** 140–360 ms, once, and only with `prefers-reduced-motion: no-preference`.
+- **Close a session with its result** and the next step, not with a blank return to the list.
+- **Let repeated entry flow.** Forms filled in a row offer “Save and add another”, keep the sheet
+  open and count what was saved.
+- **Show shortcuts where there is a keyboard.** `<kbd>` hints are hidden on touch.
+- **Return to the same place.** Going back restores search and scroll position.
 
 ## Choosing a control
 

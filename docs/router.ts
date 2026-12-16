@@ -30,7 +30,10 @@ export const navGroups = [
       { path: '/components/input', name: 'input', label: 'Input' },
       { path: '/components/list', name: 'list', label: 'List' },
       { path: '/components/page-header', name: 'page-header', label: 'PageHeader' },
+      { path: '/components/hero', name: 'hero', label: 'Hero' },
+      { path: '/components/menu-sheet', name: 'menu-sheet', label: 'MenuSheet' },
       { path: '/components/progress', name: 'progress', label: 'Progress' },
+      { path: '/components/pwa-update', name: 'pwa-update', label: 'PwaUpdate' },
       { path: '/components/search-field', name: 'search-field', label: 'SearchField' },
       { path: '/components/segmented', name: 'segmented', label: 'Segmented' },
       { path: '/components/select', name: 'select', label: 'Select' },
@@ -53,7 +56,7 @@ export const router = createRouter({
     { path: '/guides/:slug', component: () => import('./views/GuideView.vue') },
     { path: '/tokens', component: () => import('./views/TokensView.vue') },
     { path: '/demo/app', component: () => import('./views/DemoAppView.vue'), meta: { bare: true } },
-    ...['account-card', 'app-nav', 'calendar', 'confirm', 'date-nav', 'divider', 'progress', 'search-field', 'segmented', 'select', 'toast', 'week-strip'].map((name) => ({
+    ...['account-card', 'app-nav', 'calendar', 'confirm', 'date-nav', 'divider', 'hero', 'menu-sheet', 'progress', 'pwa-update', 'search-field', 'segmented', 'select', 'toast', 'week-strip'].map((name) => ({
       path: `/components/${name}`,
       name,
       component: () => import('./views/SharedAppView.vue'),

@@ -25,7 +25,9 @@ export {
 } from './utils/completion-shade'
 export type { CompletionShade } from './utils/completion-shade'
 export { useToast } from './composables/use-toast'
-export type { ToastItem, ToastOptions, ToastTone } from './composables/use-toast'
+export type { ToastAction, ToastItem, ToastOptions, ToastTone } from './composables/use-toast'
+export { usePwaUpdate } from './composables/use-pwa-update'
+export type { PwaUpdateOptions } from './composables/use-pwa-update'
 export { useConfirm } from './composables/use-confirm'
 export type { ConfirmOptions } from './composables/use-confirm'
 export {

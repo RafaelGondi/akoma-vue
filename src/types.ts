@@ -14,6 +14,14 @@ export type AppNavItem = {
   /** Shows a dot and describes it to screen readers: “Update available” */
   notice?: string
 }
+export type MenuItem = {
+  value: string
+  label: string
+  icon?: CuidaIconName
+  /** For actions that remove something */
+  danger?: boolean
+  disabled?: boolean
+}
 export type CalendarDay = {
   /** Intensity from 0 to 1 */
   level?: number

@@ -4,6 +4,8 @@ import type { CuidaIconName } from '../icons/cuida-icon-map'
 
 export type ToastTone = 'neutral' | 'success' | 'danger'
 
+export type ToastAction = { label: string; run: () => void }
+
 export type ToastOptions = {
   title: string
   description?: string
@@ -13,7 +15,9 @@ export type ToastOptions = {
   /** Milliseconds on screen; `0` keeps it until dismissed. */
   duration?: number
   /** One action, e.g. undo or retry. Running it dismisses the toast. */
-  action?: { label: string; run: () => void }
+  action?: ToastAction
+  /** A second choice about the same thing, e.g. “Undo” and “Edit”. */
+  secondary?: ToastAction
   /** Same key replaces the previous toast instead of stacking. */
   key?: string
   /** Free data for the host's `icon` slot. */

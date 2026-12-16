@@ -163,8 +163,10 @@ const { mode, setMode, toggleMode } = useAkomaTheme({
 | `AkWeekStrip` | Row of days to pick from |
 | `AkProgress` | Progress bar, continuous or in segments |
 | `AkDivider` + `.ak-divided` | Lines between blocks and between items |
+| `AkHero` | The day in one card, with one action and artwork |
+| `AkMenuSheet` | Actions for one item |
 | `AkAccountCard` | Account summary for Settings |
-| `AkToastHost` + `useToast` | Feedback with optional undo or retry |
+| `AkToastHost` + `useToast` | Feedback with optional undo or retry, and a second action when needed |
 | `AkConfirmHost` + `useConfirm` | Promise-based confirmation |
 | `AkTextarea` | Multi-line field |
 | `AkEmptyState` | Illustrated empty state with scenes |

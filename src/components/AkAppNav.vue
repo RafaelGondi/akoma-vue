@@ -49,7 +49,7 @@ defineSlots<{
 <!-- Not scoped: reaches the bar's parts and the shell. The repeated class
      outranks the bar's own scoped styles. -->
 <style>
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   .ak-app-root:has(> .ak-app-nav) {
     --shell-max: none;
   }

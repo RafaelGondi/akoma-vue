@@ -5,6 +5,7 @@ import {
   pauseToasts,
   resumeToasts,
   useToast,
+  type ToastAction,
   type ToastItem,
   type ToastTone,
 } from '../composables/use-toast'
@@ -24,9 +25,9 @@ const icons: Record<ToastTone, CuidaIconName> = {
   danger: 'alert-outline',
 }
 
-function runAction(toast: ToastItem) {
+function runAction(toast: ToastItem, action: ToastAction) {
   dismiss(toast.id)
-  toast.action?.run()
+  action.run()
 }
 
 function onFocusOut(event: FocusEvent) {
@@ -64,12 +65,13 @@ function onFocusOut(event: FocusEvent) {
             <p v-if="toast.description" class="ak-toast__description">{{ toast.description }}</p>
           </div>
           <button
-            v-if="toast.action"
+            v-for="action in [toast.action, toast.secondary].filter((item) => !!item)"
+            :key="action.label"
             type="button"
             class="ak-toast__action"
-            @click="runAction(toast)"
+            @click="runAction(toast, action)"
           >
-            {{ toast.action.label }}
+            {{ action.label }}
           </button>
           <button
             type="button"
@@ -168,6 +170,7 @@ function onFocusOut(event: FocusEvent) {
   opacity: 0.7;
 }
 
+.ak-toast__action + .ak-toast__action,
 .ak-toast__action + .ak-toast__close {
   margin-left: calc(var(--space-3) * -1);
 }
