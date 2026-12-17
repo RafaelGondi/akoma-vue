@@ -15,7 +15,7 @@ import { extname, join, relative } from 'node:path'
 const SHELL = /^ak-(app-(root|main|page|scroll)|content(--wide)?|page-body|divided(--on-brand)?|accent-scope)$/
 const SKIP = new Set(['node_modules', 'dist', '.git', '.nuxt', '.output', 'vendor', 'public'])
 const COLOR = /#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i
-const DIALOG = /(?<![\w.$])(?:window\.)?(?:confirm|alert|prompt)\(\s*['"`]/
+const DIALOG = /(?<![\w.$])(?:window\.)?(?:confirm|alert|prompt)\(\s*['"`]/g
 
 const args = process.argv.slice(2)
 const missing = args.filter((path) => !existsSync(path))
@@ -94,10 +94,11 @@ function check(path) {
 
   if (type !== '.css') {
     const script = type === '.vue' ? only(source, 'script') : source
-    let offset = 0
-    for (const line of script.split('\n')) {
-      if (DIALOG.test(line) && !/^\s*(\/\/|\*)/.test(line)) report('dialog', offset + line.search(/\S/), line)
-      offset += line.length + 1
+    for (const match of script.matchAll(DIALOG)) {
+      const start = script.lastIndexOf('\n', match.index) + 1
+      if (/^\s*(\/\/|\*)/.test(script.slice(start, match.index))) continue
+      // The text may start on the next line.
+      report('dialog', match.index, script.slice(start).split('\n').slice(0, 2).join(' '))
     }
   }
 }
