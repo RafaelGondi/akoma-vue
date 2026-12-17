@@ -9,14 +9,17 @@ import {
   AkConfirmHost,
   AkDateNav,
   AkDivider,
+  AkEmojiPicker,
   AkHero,
   AkList,
   AkListRow,
   AkMenuSheet,
+  AkNumberRow,
   AkProgress,
   AkSearchField,
   AkSegmented,
   AkSelect,
+  AkSwatchPicker,
   AkToastHost,
   AkWeekStrip,
   useConfirm,
@@ -34,6 +37,13 @@ const size = ref<number | null>(null)
 const query = ref('walk')
 const signedIn = ref(true)
 const answer = ref('')
+const color = ref('3')
+const emoji = ref('📚')
+const minutes = ref(25)
+const colors = ['Blue', 'Violet', 'Amber', 'Teal', 'Rose', 'Slate'].map((label, i) => ({
+  value: String(i + 1), label, color: `var(--cat-${i + 1})`,
+}))
+const emojis = ['📚', '🔬', '🧮', '🌍', '💻', '🎨', '🎵', '⚽', '🧬', '📝', '🧪', '📐', '🧠', '🎯']
 const menuOpen = ref(false)
 const pwa = reactive(usePwaUpdate({ enabled: false }))
 
@@ -156,6 +166,27 @@ if (await confirm({
   label="Choose a day"
   :days="[{ date: '2026-12-15', text: '1:20' }, { date: '2026-12-16', name: 'Today' }]"
 />`,
+  },
+  'swatch-picker': {
+    title: 'SwatchPicker',
+    lead: 'The color of an entity, such as a subject or a habit. Values are up to the app; colors may be any CSS color.',
+    code: `<AkSwatchPicker
+  v-model="color"
+  label="Color"
+  :options="[{ value: 'blue', label: 'Blue', color: 'var(--cat-1)' }]"
+/>`,
+  },
+  'emoji-picker': {
+    title: 'EmojiPicker',
+    lead: 'One emoji from a list the app chooses. Long lists scroll inside the field.',
+    code: `<AkEmojiPicker v-model="icon" label="Icon" :options="['📚', '🔬', '🎯']" />`,
+  },
+  'number-row': {
+    title: 'NumberRow',
+    lead: 'A whole number in Settings. It is saved when the field is left, already within the limits.',
+    code: `<AkList>
+  <AkNumberRow v-model="minutes" label="Focus" unit="min" :min="5" :max="90" />
+</AkList>`,
   },
   'hero': {
     title: 'Hero',
@@ -309,6 +340,11 @@ function failSync() {
           <AkDivider label="readonly" />
           <AkCalendar readonly :days="schedule" :min="today" />
         </template>
+        <AkSwatchPicker v-else-if="topic === 'swatch-picker'" v-model="color" label="Color" :options="colors" />
+        <AkEmojiPicker v-else-if="topic === 'emoji-picker'" v-model="emoji" label="Icon" :options="emojis" />
+        <AkList v-else-if="topic === 'number-row'">
+          <AkNumberRow v-model="minutes" label="Focus" hint="From 5 to 90" unit="min" :min="5" :max="90" />
+        </AkList>
         <AkDateNav
           v-else-if="topic === 'date-nav'"
           :label="`Day ${step}`"

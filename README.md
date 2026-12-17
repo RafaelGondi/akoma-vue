@@ -100,7 +100,9 @@ applyAccentPalette(document.documentElement, 'teal')
 ### Built-in text
 
 ```ts
-app.use(Akoma, { labels: { close: 'Fechar', undo: 'Desfazer', cancel: 'Cancelar' } })
+import { Akoma, ptBR } from '@rafael_dias/akoma'
+
+app.use(Akoma, { labels: ptBR }) // or your own: { close: 'Cerrar' }
 ```
 
 ### Completion intensity (v0.8.6)
@@ -155,6 +157,9 @@ const { mode, setMode, toggleMode } = useAkomaTheme({
 | `AkPageHeader` | Page chrome — label / title / meta / actions |
 | `AkInput` | Labeled text, number or date field |
 | `AkSelect` | Labeled native select |
+| `AkNumberRow` | Whole number in a settings list |
+| `AkSwatchPicker` | One color of a palette |
+| `AkEmojiPicker` | One emoji of a list |
 | `AkSearchField` | Search with clear button |
 | `AkSegmented` | Switch between 2–4 views |
 | `AkAppNav` | App navigation: bottom bar; side rail on desktop |
@@ -180,7 +185,11 @@ const { mode, setMode, toggleMode } = useAkomaTheme({
 | `npm run dev` | Interactive documentation |
 | `npm run build` | Build library for npm (`dist/`) |
 | `npm run build:docs` | Build static docs (`dist-docs/`) |
+| `npm run new-app -- <folder> "<Name>"` | Create an app from `template/` |
 | `npm run preview` | Preview docs build |
+
+In an app, `npx akoma-check` reports CSS and dialogs that leave the system
+(see [patterns](./content/patterns.md#staying-on-the-system)).
 
 ## Design guides (Markdown)
 
@@ -214,6 +223,8 @@ akoma/
 │   └── index.ts
 ├── docs/                # Interactive playground
 ├── content/             # Markdown guides (npm + docs)
+├── bin/                 # akoma-check
+├── template/            # Starting point of a new app
 ├── vite.config.ts       # Docs app
 └── vite.lib.config.ts   # npm library build
 ```

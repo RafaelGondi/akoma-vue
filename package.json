@@ -1,6 +1,6 @@
 {
   "name": "@rafael_dias/akoma",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "A human Vue 3 design system with expressive App and trustworthy Site moods.",
   "type": "module",
   "author": "Rafael",
@@ -34,7 +34,11 @@
     "./completion-shade.css": "./src/styles/completion-shade.css",
     "./content/*": "./content/*"
   },
+  "bin": {
+    "akoma-check": "bin/akoma-check.mjs"
+  },
   "files": [
+    "bin",
     "dist",
     "src/styles",
     "content"
@@ -48,6 +52,7 @@
     "build": "vue-tsc -p tsconfig.lib.json --declaration --emitDeclarationOnly && vite build --config vite.lib.config.ts",
     "build:docs": "vite build && node scripts/prepare-docs-dist.mjs",
     "preview": "vite preview",
+    "new-app": "node scripts/new-app.mjs",
     "typecheck": "vue-tsc -p tsconfig.app.json --noEmit"
   },
   "peerDependencies": {

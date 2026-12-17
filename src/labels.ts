@@ -59,6 +59,32 @@ export const akomaLabels = reactive<AkomaLabels>({
   },
 })
 
+/** Brazilian Portuguese: `app.use(Akoma, { labels: ptBR })` */
+export const ptBR: AkomaLabels = {
+  close: 'Fechar',
+  primaryNav: 'Navegação principal',
+  confirm: 'Confirmar',
+  cancel: 'Cancelar',
+  undo: 'Desfazer',
+  clearSearch: 'Limpar busca',
+  previousMonth: 'Mês anterior',
+  nextMonth: 'Próximo mês',
+  locale: 'pt-BR',
+  pwa: {
+    check: 'Verificar atualização',
+    checking: 'Verificando…',
+    apply: 'Atualizar agora',
+    applying: 'Atualizando…',
+    available: 'Nova versão disponível. Toque para recarregar.',
+    latest: 'Você está na versão mais recente.',
+    offline: 'Sem conexão. Tente novamente quando estiver online.',
+    installing: 'O app ainda está sendo instalado. Tente novamente em instantes.',
+    timeout: 'A operação demorou demais. Tente novamente.',
+    failed: 'Não foi possível atualizar. Tente novamente.',
+    unsupported: 'Atualizações indisponíveis neste navegador.',
+  },
+}
+
 export function setAkomaLabels(labels: Partial<AkomaLabels>) {
   Object.assign(akomaLabels, labels)
 }

@@ -7,6 +7,13 @@ export type SelectOption<T extends string | number = string> = {
   /** Shown by AkSegmented only */
   icon?: CuidaIconName
 }
+export type SwatchOption = {
+  value: string
+  /** Name of the color, read by screen readers */
+  label: string
+  /** Any CSS color */
+  color: string
+}
 export type AppNavItem = {
   value: string
   label: string

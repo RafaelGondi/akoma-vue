@@ -28,28 +28,48 @@ do not use `AkCard` at all.
 
 ## Page chrome
 
-Every authenticated screen should open with:
-
-1. **Label** — `.page-label` (accent, small, bold) — context (“Your routine”)
-2. **Title** — `.page-title` (display, large) — focus (“Today”)
-3. **Meta** — secondary text (`--text-secondary`) — date, short intro
-4. **Actions** — optional `AkIconButton`s on the side, never inside the title
-
-Use `AkPageHeader` for this anatomy:
+| Screen | Opens with |
+|---|---|
+| Home | Logo and one contextual action, then **one** highlight card (`AkHero`) that answers “what do I do now?”, then the main list |
+| Other tabs | `AkPageHeader` with the title only and, on the right, at most one main action |
+| Detail | `AkPageHeader` with a back button; returning restores the scroll position of the list |
 
 ```vue
-<AkPageHeader
-  label="Your routine"
-  title="Today"
-  meta="Monday, 20 July"
-  size="md"
->
-  <template #actions>…</template>
-  <!-- optional body: progress, chips -->
+<AkPageHeader title="Habits">
+  <template #actions><AkButton size="sm" @click="add">New</AkButton></template>
 </AkPageHeader>
 ```
 
-Section-level chrome uses `AkSectionHeader`, not a second `.page-label`.
+`label` and `meta` exist for screens that need context, not as decoration. Sections use
+`AkSectionHeader`.
+
+The same function has the same name everywhere: **Statistics** (never “Progress” or
+“History”) and **Settings**.
+
+## Settings
+
+Same order in every app. Skip what doesn't apply, never reorder:
+
+1. **Account** — `AkAccountCard`, no section title
+2. **The app's own section** — “Study mode”, “Coins”
+3. **Preferences** — dark theme, vibration, gestures
+4. **Data** — sync status, export, restore
+5. **App** — install, check for updates
+6. **About** — name and what it does; optional
+
+Toggles use `AkSwitch` inside `AkListRow`; whole numbers use `AkNumberRow`.
+
+## Loading and empty
+
+- **Skeleton shaped like the screen**, with `AkShimmer`, and only after a short wait (about
+  200 ms), so fast loads don't flash. Images get one while they load; a cached image shows at once.
+- **Three kinds of empty**, and they read differently:
+
+| Case | Content |
+|---|---|
+| First use | `AkEmptyState` with a `scene` and the action that fills it |
+| No results | Text and “Clear filters”; no illustration |
+| Nothing pending | A positive message; no action needed |
 
 ## Look of the App mood
 
@@ -77,7 +97,7 @@ Contract for phone-like PWAs:
 2. Exactly **one** scroll container (not the window)
 3. Bottom padding ≥ `--nav-height` + `--safe-bottom` (plus FAB offset if needed)
 4. Cap width with `--shell-max` (480px) and center; with `AkAppNav`, the app fills the screen from 600px
-5. Pair with `AkTabBar` and `AkAmbientBg` (`contained`)
+5. Pair with `AkAppNav` and `AkAmbientBg` (`contained`)
 
 Use the shipped shell classes:
 
@@ -86,12 +106,18 @@ Use the shipped shell classes:
   <AkAmbientBg contained />
   <main class="ak-app-main">
     <div class="ak-app-page">
-      <div class="ak-app-scroll">…</div>
+      <div class="ak-app-scroll">
+        <AkPageHeader class="ak-content" title="Today" />
+        <div class="ak-content ak-page-body">…sections…</div>
+      </div>
     </div>
   </main>
-  <AkTabBar>…</AkTabBar>
+  <AkAppNav v-model="route" :items="tabs" />
 </div>
 ```
+
+`.ak-page-body` brings the side padding, the space between sections and the room for the
+navigation. `.ak-content` centers a readable column (720px; `--wide` for 1120px).
 
 Do not invent a parallel shell that forgets the scroll/`dvh` contract.
 
@@ -191,6 +217,8 @@ Patterns proven in StudyCards. They stay in each app until a second one needs th
 | Filter a list | `AkChip` |
 | Pick among many options | `AkSelect` |
 | Turn on or off | `AkSwitch` |
+| Type a whole number in Settings | `AkNumberRow` |
+| Color or icon of an entity | `AkSwatchPicker`, `AkEmojiPicker` |
 | Find by text | `AkSearchField` |
 | Change day or month | `AkDateNav`; `AkWeekStrip` for the days of a week |
 | Pick a day in a month | `AkCalendar` |
@@ -207,6 +235,23 @@ const { mode, setMode, toggleMode } = useAkomaTheme({
 
 Applies `data-theme` / `data-mood` / accent and syncs `theme-color` from `--bg`.
 
+## Staying on the system
+
+```bash
+npx akoma-check
+```
+
+Run it in each app before publishing. It reports three things:
+
+| Rule | Means |
+|---|---|
+| `component` | App CSS restyles an Akoma component. If the need is real, it becomes an option here |
+| `color` | Literal color in a declaration. Use a token, or give the color a name: `--paper: #fbeddc` |
+| `dialog` | Native `confirm`, `alert` or `prompt` |
+
+To accept a case, explain it on the line above: `/* akoma-allow: camera preview is black */`.
+Keep every app on the same minor version of Akoma.
+
 ## Elevation policy
 
 Shadows are exceptional:
@@ -219,7 +264,7 @@ Shadows are exceptional:
 1. `data-mood="app"` + explicit `data-accent`
 2. Shell: fixed viewport pin, one scroll container
 3. Bottom padding clears tab bar (+ FAB if any)
-4. Page chrome: label → title → meta
+4. Page chrome: title and at most one action; Settings in the shared order
 5. Lists over cards for primary surfaces
 6. Accent on system chrome; `--cat-*` on entities
 7. Intensity / heatmaps use the five accent shades
@@ -231,6 +276,7 @@ Shadows are exceptional:
 13. Motion with purpose + `prefers-reduced-motion`
 14. `AkAmbientBg` contained in the shell
 15. Use `Ak*` for buttons, inputs, chips — do not reimplement
+16. `akoma-check` passes
 
 ## Anti-patterns
 
@@ -249,7 +295,7 @@ Shadows are exceptional:
 | Term | Meaning |
 |------|---------|
 | **Page tone** | Typography-led layout register for mood `app` |
-| **Page chrome** | Label + title + meta + actions |
+| **Page chrome** | Title + at most one action |
 | **App shell** | `dvh` viewport, internal scroll, tab bar, safe areas |
 | **System accent** | Product `data-accent` / `--accent-*` |
 | **Category color** | `--cat-*` for list entities |

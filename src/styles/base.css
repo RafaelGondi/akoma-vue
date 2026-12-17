@@ -216,6 +216,15 @@ select:focus-visible {
   --content-max: 1120px;
 }
 
+/** Sections of a page: side padding, rhythm and room for the navigation */
+.ak-page-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-6);
+  padding: var(--space-2) var(--page-pad-x) calc(var(--nav-height) + var(--safe-bottom) + var(--space-8));
+}
+
 /* Lines between the items of one block. */
 .ak-divided > * + * {
   border-top: 1px solid var(--border);

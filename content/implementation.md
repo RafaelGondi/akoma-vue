@@ -1,5 +1,19 @@
 # Implementation checklist
 
+## New app
+
+From the Akoma repository:
+
+```bash
+npm run new-app -- ../my-app "My App"
+```
+
+It creates an installable app with navigation, home, a sample list, Settings, light and dark
+theme, offline fonts and updates. The sample list shows the form, undo, confirmation, search and
+empty states; replace it with your own domain.
+
+## Existing app
+
 Use when migrating an app to Akoma or briefing an agent.
 
 1. Install `@rafael_dias/akoma`, `@sysvale/cuida-icons`, and import `@rafael_dias/akoma/style.css` once at entry
@@ -8,7 +22,7 @@ Use when migrating an app to Akoma or briefing an agent.
 4. Map buttons, inputs, cards, lists, badges, chips to Akoma components
 5. Prefer `AkList` over `AkCard` for primary personal-app surfaces
 6. Use `AkSheet` for mobile detail/forms (not centered modals)
-7. Use `AkTabBar` for primary navigation in mood `app` PWAs
+7. Use `AkAppNav` for primary navigation in mood `app` PWAs
 8. Use `.ak-app-root` / `.ak-app-main` / `.ak-app-scroll` for the locked phone shell
 9. Prefer Cuida icons via `AkIcon` / `AkIconButton icon=` (peer `@sysvale/cuida-icons`)
 10. Replace loose hex/radius/shadow with tokens (`--bg`, `--accent`, `--space-*`, etc.)
@@ -28,6 +42,8 @@ import '@rafael_dias/akoma/style.css'
 
 createApp(App).use(Akoma).mount('#app')
 ```
+
+In Portuguese: `app.use(Akoma, { labels: ptBR })`.
 
 ## Reading guides in your app
 

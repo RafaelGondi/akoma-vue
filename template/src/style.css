@@ -1,0 +1,25 @@
+/* Só o que é deste app. Cores, medidas e componentes vêm do Akoma. */
+:root {
+  --font-body: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: var(--font-body);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand img {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-2) var(--page-pad-x) var(--space-6);
+}

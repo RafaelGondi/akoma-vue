@@ -24,6 +24,7 @@ export const navGroups = [
       { path: '/components/confirm', name: 'confirm', label: 'Confirm' },
       { path: '/components/date-nav', name: 'date-nav', label: 'DateNav' },
       { path: '/components/divider', name: 'divider', label: 'Divider' },
+      { path: '/components/emoji-picker', name: 'emoji-picker', label: 'EmojiPicker' },
       { path: '/components/empty-state', name: 'empty-state', label: 'EmptyState' },
       { path: '/components/icon', name: 'icon', label: 'Icon' },
       { path: '/components/icon-button', name: 'icon-button', label: 'IconButton' },
@@ -32,6 +33,7 @@ export const navGroups = [
       { path: '/components/page-header', name: 'page-header', label: 'PageHeader' },
       { path: '/components/hero', name: 'hero', label: 'Hero' },
       { path: '/components/menu-sheet', name: 'menu-sheet', label: 'MenuSheet' },
+      { path: '/components/number-row', name: 'number-row', label: 'NumberRow' },
       { path: '/components/progress', name: 'progress', label: 'Progress' },
       { path: '/components/pwa-update', name: 'pwa-update', label: 'PwaUpdate' },
       { path: '/components/search-field', name: 'search-field', label: 'SearchField' },
@@ -39,6 +41,7 @@ export const navGroups = [
       { path: '/components/select', name: 'select', label: 'Select' },
       { path: '/components/sheet', name: 'sheet', label: 'Sheet' },
       { path: '/components/shimmer', name: 'shimmer', label: 'Shimmer' },
+      { path: '/components/swatch-picker', name: 'swatch-picker', label: 'SwatchPicker' },
       { path: '/components/switch', name: 'switch', label: 'Switch' },
       { path: '/components/tab-bar', name: 'tab-bar', label: 'TabBar' },
       { path: '/components/textarea', name: 'textarea', label: 'Textarea' },
@@ -56,7 +59,7 @@ export const router = createRouter({
     { path: '/guides/:slug', component: () => import('./views/GuideView.vue') },
     { path: '/tokens', component: () => import('./views/TokensView.vue') },
     { path: '/demo/app', component: () => import('./views/DemoAppView.vue'), meta: { bare: true } },
-    ...['account-card', 'app-nav', 'calendar', 'confirm', 'date-nav', 'divider', 'hero', 'menu-sheet', 'progress', 'pwa-update', 'search-field', 'segmented', 'select', 'toast', 'week-strip'].map((name) => ({
+    ...['account-card', 'app-nav', 'calendar', 'confirm', 'date-nav', 'divider', 'emoji-picker', 'hero', 'menu-sheet', 'number-row', 'progress', 'pwa-update', 'search-field', 'segmented', 'select', 'swatch-picker', 'toast', 'week-strip'].map((name) => ({
       path: `/components/${name}`,
       name,
       component: () => import('./views/SharedAppView.vue'),

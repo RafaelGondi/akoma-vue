@@ -53,6 +53,18 @@ When in doubt, follow these choices instead of improvising.
 - **Why:** Counting imports hides the need: every app had its own calendar and progress bar, so nobody imported ours
 - **Rejected:** Removing a component because no app imports it; adding one that no app needs yet (`AkFab`)
 
+## Brand across apps
+
+- **Choice:** One brand color for the family (`pine`). Logo, illustration and content set each app apart
+- **Why:** Near-identical greens read as a mistake, not as identity
+- **Rejected:** One accent per app
+
+## New versions
+
+- **Choice:** A dot on Settings and a row under App
+- **Why:** A banner interrupts whatever the person is doing
+- **Rejected:** Banner over content; silent reload
+
 ## Navigation
 
 - **Choice:** `AkAppNav`: bottom bar on phones and tablets, side rail from 900px with a mouse or trackpad, exposed as navigation (`aria-current`)
@@ -61,8 +73,8 @@ When in doubt, follow these choices instead of improvising.
 
 ## Page chrome
 
-- **Choice:** `AkPageHeader` for label/title/meta
-- **Why:** One anatomy across apps
+- **Choice:** `AkPageHeader` with the title and at most one action; home opens with one highlight card
+- **Why:** One anatomy across apps; the screen's content says the rest
 - **Rejected:** Per-app header CSS forks
 
 ## API
